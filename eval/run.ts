@@ -3,7 +3,7 @@
  * Post text is downloaded to eval/cache, which is not committed. Only counts and ids are saved.
  */
 import { createHash } from "node:crypto";
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import type { z } from "zod";
 import { finalize } from "../lib/finalize";
@@ -20,6 +20,7 @@ type Label = { id: number } & Record<Field, boolean>;
 const dir = import.meta.dirname;
 const labels: Label[] = JSON.parse(readFileSync(join(dir, "labels.json"), "utf8"));
 const cacheFile = join(dir, "cache", "posts.json");
+mkdirSync(join(dir, "cache"), { recursive: true });
 
 async function posts(): Promise<Record<string, string>> {
   if (existsSync(cacheFile)) return JSON.parse(readFileSync(cacheFile, "utf8"));
