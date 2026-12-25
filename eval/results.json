@@ -1,0 +1,152 @@
+{
+ "date": "2026-12-25",
+ "total": 30,
+ "baseline": {
+  "deadline": 29,
+  "content": 28,
+  "pages": 17,
+  "acceptance": 29
+ },
+ "rules": {
+  "posts": 30,
+  "fields": {
+   "deadline": {
+    "correct": 28,
+    "missedDetail": 0,
+    "falseConfirmed": 2
+   },
+   "content": {
+    "correct": 29,
+    "missedDetail": 1,
+    "falseConfirmed": 0
+   },
+   "pages": {
+    "correct": 26,
+    "missedDetail": 2,
+    "falseConfirmed": 2
+   },
+   "acceptance": {
+    "correct": 29,
+    "missedDetail": 0,
+    "falseConfirmed": 1
+   }
+  },
+  "confirmed": 224,
+  "quotesFound": 224,
+  "mistakes": [
+   {
+    "id": 40883359,
+    "field": "pages",
+    "kind": "missed"
+   },
+   {
+    "id": 40883344,
+    "field": "acceptance",
+    "kind": "false"
+   },
+   {
+    "id": 40883176,
+    "field": "deadline",
+    "kind": "false"
+   },
+   {
+    "id": 40883037,
+    "field": "pages",
+    "kind": "missed"
+   },
+   {
+    "id": 40882876,
+    "field": "deadline",
+    "kind": "false"
+   },
+   {
+    "id": 40882721,
+    "field": "pages",
+    "kind": "false"
+   },
+   {
+    "id": 40882652,
+    "field": "pages",
+    "kind": "false"
+   },
+   {
+    "id": 40882617,
+    "field": "content",
+    "kind": "missed"
+   }
+  ]
+ },
+ "model": {
+  "name": "gemini-3.5-flash-lite",
+  "failed": 0,
+  "rejectedQuotes": 1,
+  "medianSeconds": 5.1,
+  "posts": 30,
+  "fields": {
+   "deadline": {
+    "correct": 30,
+    "missedDetail": 0,
+    "falseConfirmed": 0
+   },
+   "content": {
+    "correct": 28,
+    "missedDetail": 0,
+    "falseConfirmed": 2
+   },
+   "pages": {
+    "correct": 25,
+    "missedDetail": 2,
+    "falseConfirmed": 3
+   },
+   "acceptance": {
+    "correct": 29,
+    "missedDetail": 0,
+    "falseConfirmed": 1
+   }
+  },
+  "confirmed": 258,
+  "quotesFound": 258,
+  "mistakes": [
+   {
+    "id": 40883512,
+    "field": "pages",
+    "kind": "false"
+   },
+   {
+    "id": 40883454,
+    "field": "pages",
+    "kind": "missed"
+   },
+   {
+    "id": 40883176,
+    "field": "acceptance",
+    "kind": "false"
+   },
+   {
+    "id": 40882721,
+    "field": "content",
+    "kind": "false"
+   },
+   {
+    "id": 40882721,
+    "field": "pages",
+    "kind": "false"
+   },
+   {
+    "id": 40882652,
+    "field": "pages",
+    "kind": "false"
+   },
+   {
+    "id": 40882595,
+    "field": "content",
+    "kind": "false"
+   },
+   {
+    "id": 40882595,
+    "field": "pages",
+    "kind": "missed"
+   }
+  ]
+ }
+}
