@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { buildBrief, checklistText, questionsText } from "@/lib/brief";
 import { finalize, judge, type RawPoint } from "@/lib/finalize";
 import { allowed } from "@/lib/guard";
@@ -6,7 +6,9 @@ import { applyAnswers } from "@/lib/merge";
 import { maskPrivate, parseRequest } from "@/lib/parse";
 import { buildQuestions } from "@/lib/questions";
 import { locate } from "@/lib/quote";
-import { answersByRules, readByRules } from "@/lib/rules";
+import { askModel } from "@/lib/providers";
+import { answerSchema } from "@/lib/providers/schema";
+import { answersByRules, readByRules, sentences } from "@/lib/rules";
 import type { Message, Role } from "@/lib/types";
 import { findVague, hasExactTime } from "@/lib/wording";
 
@@ -71,12 +73,51 @@ describe("status rules", () => {
   });
 });
 
+describe("fixes from live runs", () => {
+  it("shows the client's words when a reader shortens them, but never confirms them", () => {
+    const { points, rejectedQuotes } = finalize([raw({ topic: "goal", text: "Build a website", quote: "Build a website" })], [msg("m1", "Build a modern website quickly")], "website");
+    expect(points.find((p) => p.topic === "goal")).toMatchObject({ status: "unclear", text: "Build a modern website", quote: { text: "Build a modern website" } });
+    expect(points.filter((p) => p.topic === "design" && p.status === "unclear").map((p) => p.quote?.text)).toEqual(["modern"]);
+    expect(rejectedQuotes).toBe(1);
+  });
+  it("does not stretch a shortened quote across unrelated words", () => {
+    const { point } = judge(raw({ quote: "need payments" }), [msg("m1", "We need a site with five pages and later on payments")], "p1");
+    expect(point.quote).toBeUndefined();
+  });
+  it("records 'skip the ...' as a refusal, and 'leave it to you' as nothing of the kind", () => {
+    const old = { id: "s1", topic: "features" as const, text: "Add online payment", status: "unclear" as const, kind: "suggestion" as const };
+    const go = (text: string) => applyAnswers([old], [{ id: "q1", topic: "features", question: "Payment?" }], { q1: ["s1"] }, [{ openId: "q1", text, quote: text, settled: true }], [msg("r1", text, "client", 1)], "other").points;
+    expect(go("Skip the payment thing")).toContainEqual(expect.objectContaining({ topic: "constraint", status: "confirmed", text: "Not included: Add online payment" }));
+    expect(go("I will leave it to you").some((p) => p.topic === "constraint")).toBe(false);
+  });
+  it("keeps titles such as Dr. with the name", () => {
+    expect(sentences("Dr. Thomas will approve it. Thanks.")).toEqual(["Dr. Thomas will approve it.", "Thanks."]);
+  });
+  it("tries a busy model again, but not a rejected key", async () => {
+    vi.stubEnv("ANTHROPIC_API_KEY", ""); vi.stubEnv("GEMINI_API_KEY", "test"); vi.stubEnv("BRIEFREADY_ENGINE", "");
+    vi.useFakeTimers(); vi.spyOn(console, "error").mockImplementation(() => {});
+    const ok = Response.json({ candidates: [{ finishReason: "STOP", content: { parts: [{ text: '{"answers":[]}' }] } }] });
+    const busy = vi.fn().mockResolvedValueOnce(new Response("", { status: 429 })).mockResolvedValueOnce(new Response("", { status: 503 })).mockResolvedValueOnce(ok);
+    vi.stubGlobal("fetch", busy);
+    const answer = askModel("s", {}, answerSchema);
+    await vi.runAllTimersAsync();
+    expect(await answer).toEqual({ answers: [] });
+    const denied = vi.fn().mockResolvedValue(new Response("", { status: 403 }));
+    vi.stubGlobal("fetch", denied);
+    expect(await askModel("s", {}, answerSchema)).toBeUndefined();
+    expect(denied).toHaveBeenCalledTimes(1);
+    vi.useRealTimers(); vi.unstubAllGlobals(); vi.unstubAllEnvs(); vi.restoreAllMocks();
+  });
+});
+
 describe("parser", () => {
   it("reads WhatsApp exports from Android and iPhone", () => {
     const a = parseRequest("25/12/26, 10:14 am - Messages are end-to-end encrypted.\n25/12/26, 10:15 am - Ravi: Need a site\nwith a form\n25/12/26, 10:16 am - Me: Ok");
     expect(a.lines).toEqual([{ sender: "Ravi", text: "Need a site\nwith a form" }, { sender: "Me", text: "Ok" }]);
     const b = parseRequest("\u200e[25/12/26, 10:15:02\u202fAM] Ravi: Need a site\n[25/12/26, 10:16:02\u202fAM] Asha: Ok");
     expect(b.senders).toEqual(["Ravi", "Asha"]);
+    const c = parseRequest("Messages and calls are end-to-end encrypted. No one outside of this chat can read them.\n[12/3/26, 1:23:36 AM] Ravi: Need a site\n[12/3/26, 1:24:00 AM] Asha: Ok");
+    expect(c.lines).toEqual([{ sender: "Ravi", text: "Need a site" }, { sender: "Asha", text: "Ok" }]);
   });
   it("does not mistake headings for people", () => {
     expect(parseRequest("Pages: Home, About\nBudget: 5000").kind).toBe("text");

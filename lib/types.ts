@@ -16,7 +16,7 @@ export interface Point {
   /** The client's words agreeing to something the builder suggested */
   agreement?: Quote;
   reason?: string;
-  kind?: "style" | "date" | "suggestion" | "check" | "vague";
+  kind?: "style" | "date" | "suggestion" | "check" | "shortened";
   /** Set when a person, not the review, decided the status or wording */
   byUser?: boolean;
 }

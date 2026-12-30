@@ -9,13 +9,14 @@ const tidy = (s: string) => s.replace(/\r\n?/g, "\n").replace(/[\u200e\u200f\u20
 /** Splits a paste into messages with senders. Falls back to one message when unsure. */
 export function parseRequest(input: string): Parsed {
   const text = tidy(input).trim();
-  const rows = text.split("\n");
+  let rows = text.split("\n");
   const done = (kind: Parsed["kind"], lines: Line[]): Parsed => {
     const clean = lines.map((l) => ({ ...l, text: l.text.trim() })).filter((l) => l.text && !/^<?(media|image|video|audio|sticker|document) omitted>?$/i.test(l.text));
     return { kind, lines: clean, senders: [...new Set(clean.map((l) => l.sender))] };
   };
 
-  // WhatsApp export: every message starts with a date and time.
+  // WhatsApp export: every message starts with a date and time. Some start with an undated privacy notice.
+  if (/end-to-end encrypted/i.test(rows[0]) && STAMP.test(rows.find((r, i) => i > 0 && r.trim()) ?? "")) rows = rows.slice(1).filter((r, i, a) => r.trim() || a.slice(0, i).some((x) => x.trim()));
   if (rows.filter((r) => STAMP.test(r)).length >= 1 && STAMP.test(rows[0])) {
     const lines: Line[] = [];
     let live = false;

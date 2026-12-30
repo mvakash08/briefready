@@ -48,4 +48,25 @@ export function locateAny(quote: string, messages: Message[], preferredId?: stri
   }
 }
 
+/**
+ * For a quote with a few words left out, such as "Build a website" from "Build a modern website".
+ * Returns the full original words. Callers must not treat this as proof.
+ */
+export function locateShortened(quote: string, messages: Message[]): Quote | undefined {
+  const words = (t: string) => [...t.toLowerCase().matchAll(/[\p{L}\p{N}]+/gu)];
+  const need = words(quote).map((m) => m[0]);
+  if (need.length < 2) return;
+  for (const m of messages) {
+    if (m.text.toLowerCase().length !== m.text.length) continue;
+    const have = words(m.text);
+    for (let from = 0; from < have.length; from++) {
+      let at = from, n = 0;
+      while (n < need.length && at < have.length && at - from < need.length + 3) if (have[at++][0] === need[n]) n++; else if (!n) break;
+      if (n < need.length) continue;
+      const start = have[from].index, end = have[at - 1].index + have[at - 1][0].length;
+      return { messageId: m.id, start, end, text: m.text.slice(start, end) };
+    }
+  }
+}
+
 export const overlaps = (a: Quote, b: Quote) => a.messageId === b.messageId && a.start < b.end && b.start < a.end;

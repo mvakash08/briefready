@@ -24,7 +24,7 @@ export function guessType(text: string): ProjectType {
 }
 
 export function sentences(text: string): string[] {
-  return text.split(/\n+|(?<=[.!?])\s+(?=\S)/).map((s) => s.trim().replace(/^[-*\u2022]\s*/, "")).filter((s) => s.length > 1);
+  return text.split(/\n+|(?<=[.!?])(?<!\b(?:dr|mr|mrs|ms|prof|st|no|rs)\.)\s+(?=\S)/i).map((s) => s.trim().replace(/^[-*\u2022]\s*/, "")).filter((s) => s.length > 1);
 }
 
 /** The reader used when no model is available. It finds less, but follows the same final rules. */

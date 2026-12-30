@@ -1,6 +1,6 @@
 "use client";
 import { unzipSync, strFromU8 } from "fflate";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { buildBrief, checklistText, deliverables, openItems, questionsText, TBC } from "@/lib/brief";
 import { applyAnswers } from "@/lib/merge";
 import { looksLikeBuilder, maskPrivate, parseRequest } from "@/lib/parse";
@@ -45,7 +45,8 @@ export default function Workspace() {
   const focusNext = useRef(false);
   const patch = (p: Partial<Saved>) => setS((o) => ({ ...o, ...p }));
 
-  useEffect(() => {
+  // Before paint, so a saved review never flashes the empty form after a link click.
+  useLayoutEffect(() => {
     // Keeps anything typed before the page finished loading.
     const typed = (document.getElementById("raw") as HTMLTextAreaElement | null)?.value;
     try { const v = localStorage.getItem(KEY); if (v) setS({ ...EMPTY, ...JSON.parse(v) }); else if (typed) patch({ raw: typed }); } catch { /* unreadable or blocked: start empty */ }
@@ -157,7 +158,7 @@ export default function Workspace() {
         <label htmlFor="raw">Chat, email or job post</label>
         <textarea id="raw" value={s.raw} onChange={(e) => { patch({ raw: e.target.value }); setError(""); }} aria-describedby="raw-help" spellCheck={false} placeholder={"Client: Need a website for my coaching centre\nMe: Should I add online payment?"} />
         <p id="raw-help" className={tooLong ? "help bad" : "help"}>{tooLong ? `This is ${(s.raw.length - MAX_CHARS).toLocaleString("en-IN")} characters too long. Keep only the messages about this project.` : `${s.raw.length.toLocaleString("en-IN")} of ${MAX_CHARS.toLocaleString("en-IN")} characters`}</p>
-        <button className="btn btn-main" disabled={!!busy || tooLong || noClient}>{busy ? "Reviewing\u2026" : "Review this request"}</button>
+        <button className="btn btn-main btn-big" disabled={!!busy || tooLong || noClient}>{busy ? "Reviewing\u2026" : <>Review this request<Icon name="next" /></>}</button>
         {status}
       </div>
       <div className="intake-side">

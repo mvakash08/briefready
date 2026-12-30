@@ -15,6 +15,7 @@ const paths = {
   down: "M12 4v11M7 11l5 5 5-5M5 20h14",
   up: "M12 16V5M7 9l5-5 5 5M5 20h14",
   close: "M6 6l12 12M18 6L6 18",
+  next: "M5 12h14M13 6l6 6-6 6",
   plus: "M12 5v14M5 12h14",
 };
 export const Icon = ({ name }: { name: keyof typeof paths }) => <svg className="ic" viewBox="0 0 24 24" aria-hidden="true"><path d={paths[name]} /></svg>;

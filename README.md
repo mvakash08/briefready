@@ -47,17 +47,25 @@ save in this browser only
 The model only proposes. Ordinary code decides:
 
 - **Confirmed** needs the quoted words to exist in the request, come from the client and be specific. ([lib/finalize.ts](lib/finalize.ts), [lib/quote.ts](lib/quote.ts))
-- **Unclear** covers vague style words, dates without a date, undecided answers, and quotes that were not found. ([lib/wording.ts](lib/wording.ts))
+- **Unclear** covers vague style words, dates without a date, undecided answers, and quotes that were shortened or not found. ([lib/wording.ts](lib/wording.ts))
 - **Missing** comes from a written checklist for each project type, never from the model. ([lib/checklist.ts](lib/checklist.ts))
 - Questions come from templates and the client's words, so they add no assumptions. ([lib/questions.ts](lib/questions.ts))
 
 You can change any label or wording. Points you confirm without a quote are marked as added by you.
 
-## The three improvements
+## Built early
+
+The Round 1 plan kept these three for Round 3. They are finished and in the product now.
 
 1. **Who said it.** Something you suggested stays unclear until the client accepts it. The accepting words are shown.
 2. **Reply update.** Paste the client's answer. It closes the matching questions and adds its own quote. Vague answers stay open.
 3. **Accuracy report.** Results on 30 labelled public requests are at `/accuracy`, with every mistake listed.
+
+## Next: the three improvements for Round 3
+
+1. **Client confirmation link.** The client opens a link, without an account, answers each open question and accepts or rejects each point. The answers go into the brief as the client's own.
+2. **Scope change tracking.** Later messages are compared with the agreed brief. New, changed and conflicting requests are shown with both quotes, and the brief keeps a history.
+3. **Hindi, Telugu and mixed-language chats, with a new test.** Vague words, dates and undecided answers are recognised in these languages, and results are published on requests that were not used to improve the instructions.
 
 ## Privacy and safety
 
@@ -70,7 +78,10 @@ You can change any label or wording. Points you confirm without a quote are mark
 
 - "Confirmed" means the client wrote it. It does not mean the review understood it perfectly, so check each point.
 - Vague words and dates are recognised in English. Other languages depend on the model.
-- The reader without a model finds less.
+- The reader without a model finds less, and can list one long sentence under several topics.
+- A client's reply only answers open questions. A new request inside a reply, such as "also add a blog", is not added, and a confirmed point is not changed. Add it by hand for now.
+- A review usually takes 3 to 12 seconds, depending on the model provider.
+- One request is saved at a time, in one browser. There are no accounts and no shared briefs.
 - The test set is small, comes from one site on one day, and was labelled with AI help. The instructions were improved using the same set.
 - Claude support follows Anthropic's documentation but has not been run with a real key yet. All published results use `gemini-3.5-flash-lite`.
 - No user testing has been done yet.

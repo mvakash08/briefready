@@ -89,6 +89,26 @@ test("opens a WhatsApp export", async ({ page }) => {
   await expect(page.getByRole("group", { name: "Who is who?" })).toContainText("Asha");
 });
 
+test("reaching the review page by its button works and keeps a saved review", async ({ page }) => {
+  await page.goto("/");
+  const cta = page.locator(".top").getByRole("link", { name: "Review a request" });
+  await expect(cta).toBeInViewport({ ratio: 1 });
+  await page.evaluate(() => scrollTo(0, document.body.scrollHeight / 2));
+  await expect(cta).toBeInViewport({ ratio: 1 });
+  await cta.click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(/Paste the client/);
+  // A runnable script rendered by React in the browser never runs and raises an error in development.
+  expect(await page.locator("main script").evaluateAll((els) => els.map((e) => (e as HTMLScriptElement).type))).toEqual(["text/plain"]);
+
+  await page.getByRole("button", { name: "One line" }).click();
+  await page.getByRole("button", { name: "Review this request" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Draft brief");
+  await page.waitForTimeout(400);
+  await page.getByRole("link", { name: "BriefReady", exact: true }).click();
+  await page.locator(".hero").getByRole("link", { name: "Review a request" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Draft brief");
+});
+
 test("review works with the keyboard alone", async ({ page }) => {
   await page.goto("/review");
   await page.keyboard.press("Tab");

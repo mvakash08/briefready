@@ -4,8 +4,19 @@ import { toJsonSchema } from "./schema";
 
 type Ask = (system: string, data: unknown, schema: Record<string, unknown>, signal: AbortSignal) => Promise<string>;
 
+const BUSY = new Set([429, 500, 502, 503, 504, 529]);
+/** Providers are sometimes busy for a moment. Waits and tries twice more. The caller's time limit still applies. */
+async function send(url: string, init: RequestInit) {
+  for (const wait of [800, 2500]) {
+    const res = await fetch(url, init);
+    if (!BUSY.has(res.status)) return res;
+    await new Promise((r) => setTimeout(r, wait));
+  }
+  return fetch(url, init);
+}
+
 const claude: Ask = async (system, data, schema, signal) => {
-  const res = await fetch("https://api.anthropic.com/v1/messages", {
+  const res = await send("https://api.anthropic.com/v1/messages", {
     method: "POST", signal,
     headers: { "content-type": "application/json", authorization: `Bearer ${process.env.ANTHROPIC_API_KEY}`, "anthropic-version": "2026-10-21" },
     body: JSON.stringify({
@@ -22,7 +33,7 @@ const claude: Ask = async (system, data, schema, signal) => {
 
 const gemini: Ask = async (system, data, schema, signal) => {
   const model = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
-  const call = () => fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
+  const res = await send(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
     method: "POST", signal,
     headers: { "content-type": "application/json", "x-goog-api-key": process.env.GEMINI_API_KEY! },
     body: JSON.stringify({
@@ -31,8 +42,6 @@ const gemini: Ask = async (system, data, schema, signal) => {
       generationConfig: { temperature: 0, maxOutputTokens: 8000, responseMimeType: "application/json", responseJsonSchema: schema },
     }),
   });
-  let res = await call();
-  if (res.status === 503) { await new Promise((r) => setTimeout(r, 800)); res = await call(); }
   if (!res.ok) throw new Error(`gemini ${res.status}`);
   const body = await res.json();
   const cand = body.candidates?.[0];

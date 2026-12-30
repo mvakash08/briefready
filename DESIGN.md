@@ -38,6 +38,7 @@ The page ground, lines and quiet text are mixes of ink and paper, not extra hues
 
 - 12-column feel, max width 1240px, side padding clamp(20px, 4vw, 56px).
 - Radius says what a thing is: 3px for marks, 8px for controls, 18px for a sheet. Sheets never nest.
+- "Review a request" is the main action. It is a gold button in the header, which stays in view while scrolling, and a large button in the hero and at the end of the home page. On its own page the form's button takes over.
 - Left-aligned. No centred hero, no pill badge, no icon tiles.
 
 ## Signature moment: live markup

@@ -4,7 +4,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Link from "next/link";
 import { useRef } from "react";
-import { StateIcon } from "./icons";
+import { Icon, StateIcon } from "./icons";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -21,7 +21,7 @@ export default function LiveMarkup() {
     const all = (s: string) => gsap.utils.toArray<HTMLElement>(s, el);
     const mm = gsap.matchMedia();
 
-    mm.add("(min-width: 960px) and (min-height: 620px) and (prefers-reduced-motion: no-preference)", () => {
+    mm.add("(min-width: 960px) and (min-height: 700px) and (prefers-reduced-motion: no-preference)", () => {
       // Distance from each phrase in the chat to its place in the brief, measured without transforms.
       const from = (slot: HTMLElement, axis: "left" | "top") => {
         const src = el.querySelector<HTMLElement>(`[data-src="${slot.dataset.slot}"]`)!;
@@ -29,7 +29,7 @@ export default function LiveMarkup() {
       };
       const tl = gsap.timeline({
         defaults: { ease: "none" },
-        scrollTrigger: { trigger: el, start: "top top", end: "bottom bottom", scrub: 0.3, invalidateOnRefresh: true },
+        scrollTrigger: { trigger: el, start: "top 64px", end: "bottom bottom", scrub: 0.3, invalidateOnRefresh: true },
       });
       all(".ink").forEach((ink, i) => tl.fromTo(ink, { scaleX: 0 }, { scaleX: 1, duration: 0.07 }, 0.02 + i * 0.075));
       all("[data-slot]").forEach((slot, i) => {
@@ -41,7 +41,7 @@ export default function LiveMarkup() {
       document.fonts?.ready.then(() => ScrollTrigger.refresh());
     });
 
-    mm.add("((max-width: 959.98px) or (max-height: 619.98px)) and (prefers-reduced-motion: no-preference)", () => {
+    mm.add("((max-width: 959.98px) or (max-height: 699.98px)) and (prefers-reduced-motion: no-preference)", () => {
       const once = (trigger: string) => ({ trigger: el.querySelector(trigger), start: "top 78%", once: true });
       gsap.fromTo(all(".ink"), { scaleX: 0 }, { scaleX: 1, duration: 0.35, stagger: 0.16, ease: "power2.out", scrollTrigger: once(".hero-chat") });
       gsap.fromTo(all("[data-slot], [data-late]"), { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.3, stagger: 0.07, ease: "power2.out", scrollTrigger: once(".hero-brief") });
@@ -55,7 +55,7 @@ export default function LiveMarkup() {
           <h1 id="hero-title">Know what the client said before you quote</h1>
           <div>
             <p>Paste a chat or email. BriefReady marks what is confirmed, what is unclear and what nobody mentioned.</p>
-            <Link className="btn btn-gold" href="/review">Review a request</Link>
+            <Link className="btn btn-gold btn-big" href="/review">Review a request<Icon name="next" /></Link>
           </div>
         </div>
         <div className="hero-work">

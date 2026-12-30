@@ -22,5 +22,5 @@ const EXACT = new RegExp(`\\b(?:\\d{1,2}(?:st|nd|rd|th)?\\s+(?:of\\s+)?(?:${MONT
 export const hasExactTime = (t: string) => EXACT.test(t);
 export const hasAmount = (t: string) => /(?:[₹$€£]|\b(?:rs\.?|inr|usd|eur|gbp|aud|cad)\b)\s*\d|\d[\d,.]*\s*(?:k|lakhs?|rupees|dollars|euros|pounds|inr|usd|eur|gbp)\b/i.test(t);
 /** "No thanks", "we don't need it". Not "no problem". */
-export const declines = (t: string) => /^\W*(?:no|nope|nah|not)\b(?! (?:problem|issue|worries))|\b(?:do not|don['\u2019]?t|won['\u2019]?t|not) (?:need|want|required|necessary|include|add)\b|\b(?:skip|leave) (?:it|that|this)\b|\bnot (?:needed|required|necessary)\b/i.test(t);
+export const declines = (t: string) => /^\W*(?:no|nope|nah|not)\b(?! (?:problem|issue|worries))|\b(?:do not|don['\u2019]?t|won['\u2019]?t|not) (?:need|want|required|necessary|include|add)\b|\bskip (?:it|that|this|the|any)\b|\bleave (?:it|that|this)\b(?! (?:to|with|up)\b)|\bleave out\b|\bnot (?:needed|required|necessary)\b/i.test(t);
 export const agrees = (t: string) => /^\s*(?:yes|yeah|yep|yup|ok(?:ay)?|sure|haan|correct|right|please do|go ahead|sounds good|perfect|agreed|definitely|of course|great)\b/i.test(t) && !isHedged(t) && !declines(t);

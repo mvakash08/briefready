@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Source_Sans_3 } from "next/font/google";
 import Link from "next/link";
+import MainNav from "@/components/MainNav";
 import "./globals.css";
 
 const display = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-display", display: "swap" });
@@ -19,10 +20,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <a className="skip" href="#main">Skip to content</a>
         <header className="top">
           <Link href="/" className="logo">BriefReady</Link>
-          <nav aria-label="Main">
-            <Link href="/review">Review a request</Link>
-            <Link href="/accuracy">Accuracy</Link>
-          </nav>
+          <MainNav />
         </header>
         {children}
         <footer className="foot">

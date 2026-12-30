@@ -1,5 +1,5 @@
 import { needsFor } from "./checklist";
-import { locateAny, overlaps } from "./quote";
+import { locateAny, locateShortened, overlaps } from "./quote";
 import { agrees, declines, findVague, hasExactTime, isHedged } from "./wording";
 import type { Message, Point, ProjectType, Quote, Topic } from "./types";
 
@@ -14,6 +14,13 @@ export function judge(raw: RawPoint, messages: Message[], id: string): { point: 
   const base: Point = { id, topic: raw.topic, text: raw.text.trim() || raw.quote, status: raw.status, reason: raw.status === "unclear" ? raw.reason.trim() || undefined : undefined };
   const open = (reason: string, kind: Point["kind"], extra: Partial<Point> = {}) => ({ point: { ...base, status: "unclear" as const, reason, kind, ...extra }, rejected: !quote });
 
+  if (!quote) {
+    const near = locateShortened(raw.quote, messages);
+    if (near) {
+      const ours = messages.find((m) => m.id === near.messageId)!.role === "builder";
+      return open(ours ? "You suggested this. The client has not agreed to it." : "The review left out some of these words, so check this point yourself.", ours ? "suggestion" : "shortened", { quote: near, text: near.text });
+    }
+  }
   if (!quote) return open("No matching words were found in the request, so this cannot be confirmed.", "check");
   base.quote = quote;
 
@@ -48,7 +55,7 @@ function vaguePoints(messages: Message[], points: Point[]): Point[] {
   for (const m of messages.filter((x) => x.role === "client")) {
     for (const v of findVague(m.text)) {
       const quote: Quote = { messageId: m.id, start: v.start, end: v.end, text: v.text };
-      const covered = [...points, ...out].some((p) => p.status === "unclear" && p.quote && overlaps(p.quote, quote));
+      const covered = [...points, ...out].some((p) => p.status === "unclear" && p.kind !== "shortened" && p.quote && overlaps(p.quote, quote));
       const repeated = out.some((p) => p.quote!.text.toLowerCase() === v.text.toLowerCase());
       if (covered || repeated) continue;
       out.push({

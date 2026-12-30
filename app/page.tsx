@@ -1,6 +1,6 @@
 import Link from "next/link";
 import LiveMarkup from "@/components/LiveMarkup";
-import { StateIcon } from "@/components/icons";
+import { Icon, StateIcon } from "@/components/icons";
 
 const FOUND: [string, number][] = [["Deadline", 29], ["How work is accepted", 29], ["Who supplies content or design", 28], ["Pages or page count", 17]];
 
@@ -39,7 +39,7 @@ export default function Home() {
           <p><strong>Stays in your browser:</strong> the request, sender names and your brief. Clear them at any time.</p>
           <p><strong>Leaves your browser:</strong> message text goes through this site&rsquo;s server to a language model for the review. The server does not save it. Phone numbers and email addresses are hidden first, unless you turn that off.</p>
           <p><strong>Never sent for you:</strong> you copy the questions and send them yourself.</p>
-          <Link className="btn" href="/review">Review a request</Link>
+          <Link className="btn btn-main btn-big" href="/review">Review a request<Icon name="next" /></Link>
         </div>
       </section>
     </main>
