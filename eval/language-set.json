@@ -1,0 +1,653 @@
+{
+ "writer": "gemini-3.5-flash",
+ "items": [
+  {
+   "id": "L01",
+   "form": "Hindi in Devanagari script",
+   "business": "tiffin service",
+   "deadline": "none",
+   "content": "client",
+   "pages": "none",
+   "undecided": "online payment",
+   "vague": false,
+   "text": "नमस्ते जी, मेरी टिफिन सर्विस के लिए एक वेबसाइट बनानी है। हम दोपहर और रात का ताजा खाना सप्लाई करते हैं। मेरे पास खाने के मेनू की फोटो और टेक्स्ट सब तैयार है। ऑनलाइन पेमेंट की सुविधा रखनी है या नहीं, ये अभी तय नहीं किया है।",
+   "phrases": {
+    "deadline": "",
+    "content": "मेरे पास खाने के मेनू की फोटो और टेक्स्ट सब तैयार है",
+    "pages": "",
+    "undecided": "ऑनलाइन पेमेंट की सुविधा रखनी है या नहीं, ये अभी तय नहीं किया है",
+    "vague": ""
+   }
+  },
+  {
+   "id": "L02",
+   "form": "Hindi typed in English letters",
+   "business": "coaching institute",
+   "deadline": "exact",
+   "content": "client",
+   "pages": "none",
+   "undecided": "customer reviews",
+   "vague": true,
+   "text": "Bhaiya hamare 10th aur 12th board coaching institute ke liye website banvani hai. 15 November tak website tayar chahiye. Look ekdam modern look hona chahiye. Courses ki list aur photos main bhej dunga. Student reviews daalne hain ya nahi abhi confirm nahi hai.",
+   "phrases": {
+    "deadline": "15 November tak",
+    "content": "Courses ki list aur photos main bhej dunga",
+    "pages": "",
+    "undecided": "Student reviews daalne hain ya nahi abhi confirm nahi hai",
+    "vague": "modern look"
+   }
+  },
+  {
+   "id": "L03",
+   "form": "Telugu in Telugu script",
+   "business": "organic farm",
+   "deadline": "none",
+   "content": "none",
+   "pages": "count",
+   "undecided": "customer reviews",
+   "vague": true,
+   "text": "నమస్కారం అండి, మన ఆర్గానిక్ ఫార్మ్ కూరగాయలు మరియు పండ్ల అమ్మకాల కోసం ఒక వెబ్‌సైట్ కావాలి. వెబ్‌సైట్ చాలా అట్రాక్టివ్‌గా కనిపిస్తే బాగుంటుంది. మొత్తం 4 పేజీలు ఉండాలి. కస్టమర్ రివ్యూస్ పెట్టాలా వద్దా అనేది ఇంకా డిసైడ్ అవ్వలేదు.",
+   "phrases": {
+    "deadline": "",
+    "content": "",
+    "pages": "4 పేజీలు",
+    "undecided": "కస్టమర్ రివ్యూస్ పెట్టాలా వద్దా అనేది ఇంకా డిసైడ్ అవ్వలేదు",
+    "vague": "అట్రాక్టివ్‌గా"
+   }
+  },
+  {
+   "id": "L04",
+   "form": "Telugu typed in English letters",
+   "business": "yoga studio",
+   "deadline": "exact",
+   "content": "builder",
+   "pages": "count",
+   "undecided": "a blog",
+   "vague": false,
+   "text": "Namaskaram sir, ma yoga studio kosam website kavali. Morning 6 AM nunchi batches untayi. Meere text mariyu photos arrange cheyali. Website lo 3 pages undali. Blog section add cheyala vodda anedi inka decide kaledu. 2 weeks lo ready kavali.",
+   "phrases": {
+    "deadline": "2 weeks lo",
+    "content": "Meere text mariyu photos arrange cheyali",
+    "pages": "3 pages",
+    "undecided": "Blog section add cheyala vodda anedi inka decide kaledu",
+    "vague": ""
+   }
+  },
+  {
+   "id": "L05",
+   "form": "Hindi in Devanagari script",
+   "business": "gym",
+   "deadline": "none",
+   "content": "client",
+   "pages": "none",
+   "undecided": null,
+   "vague": false,
+   "text": "भाई साहब, हमारे फिटनेस जिम के लिए एक वेबसाइट बनवानी है। हमारे पास कार्डियो और वेट ट्रेनिंग की सुविधा है। जिम के फोटो और रेट कार्ड मैं आपको भेज दूंगा। संपर्क के लिए हमारा व्हाट्सएप नंबर भी जोड़ना होगा।",
+   "phrases": {
+    "deadline": "",
+    "content": "जिम के फोटो और रेट कार्ड मैं आपको भेज दूंगा",
+    "pages": "",
+    "undecided": "",
+    "vague": ""
+   }
+  },
+  {
+   "id": "L06",
+   "form": "Hindi typed in English letters",
+   "business": "book shop",
+   "deadline": "soft",
+   "content": "client",
+   "pages": "none",
+   "undecided": "a booking form",
+   "vague": true,
+   "text": "Bhaiya hamari purani kitabon ki dukan ke liye website chahiye. Diwali se pehle ready ho jaye to accha hoga. Website ka design ekdam professional lagna chahiye. Books ki list aur dukan ki photos main de dunga. Advance order ke liye booking form rakhna hai ya nahi abhi tay nahi hai.",
+   "phrases": {
+    "deadline": "Diwali se pehle",
+    "content": "Books ki list aur dukan ki photos main de dunga",
+    "pages": "",
+    "undecided": "booking form rakhna hai ya nahi abhi tay nahi hai",
+    "vague": "professional"
+   }
+  },
+  {
+   "id": "L07",
+   "form": "Telugu in Telugu script",
+   "business": "dental clinic",
+   "deadline": "exact",
+   "content": "none",
+   "pages": "count",
+   "undecided": "customer reviews",
+   "vague": true,
+   "text": "నమస్కారం, మా డెంటల్ క్లినిక్ కోసం కొత్త వెబ్‌సైట్ తయారు చేయాలి. రూట్ కెనాల్, టీత్ క్లీనింగ్ సేవలు ఉన్నాయి. వచ్చే నెల 10వ తేదీ కల్లా వెబ్‌సైట్ రెడీ అవ్వాలి. వెబ్‌సైట్ డిజైన్ చాలా క్లీన్‌గా ఉండాలి. ఇందులో మొత్తం 5 పేజీలు ఉండాలి. పేషెంట్ రివ్యూస్ పెట్టాలా వద్దా అనేది ఇంకా నిర్ణయించలేదు.",
+   "phrases": {
+    "deadline": "వచ్చే నెల 10వ తేదీ కల్లా",
+    "content": "",
+    "pages": "5 పేజీలు",
+    "undecided": "పేషెంట్ రివ్యూస్ పెట్టాలా వద్దా అనేది ఇంకా నిర్ణయించలేదు",
+    "vague": "క్లీన్‌గా"
+   }
+  },
+  {
+   "id": "L08",
+   "form": "Telugu typed in English letters",
+   "business": "village school",
+   "deadline": "none",
+   "content": "builder",
+   "pages": "none",
+   "undecided": "a second language",
+   "vague": false,
+   "text": "Namaste sir, ma gramina patasala kosam website kavali. 1st nunchi 10th class varaku admissions nadustunnayi. Meere content mariyu pictures anni ready chesi pettali. Second language pettala vodda anedi inka decide kaledu.",
+   "phrases": {
+    "deadline": "",
+    "content": "Meere content mariyu pictures anni ready chesi pettali",
+    "pages": "",
+    "undecided": "Second language pettala vodda anedi inka decide kaledu",
+    "vague": ""
+   }
+  },
+  {
+   "id": "L09",
+   "form": "Hindi in Devanagari script",
+   "business": "driving school",
+   "deadline": "soft",
+   "content": "client",
+   "pages": "none",
+   "undecided": "home delivery tracking",
+   "vague": true,
+   "text": "नमस्ते, हमारी ड्राइविंग स्कूल के लिए वेबसाइट बनानी है। हम फोर व्हीलर और टू व्हीलर ड्राइविंग सिखाते हैं। नया बैच शुरू होने से पहले काम पूरा हो जाना चाहिए। वेबसाइट का लुक सुंदर होना चाहिए। गाड़ियों की फोटो और रेट लिस्ट मैं दे दूंगा। होम डिलीवरी ट्रैकिंग का ऑप्शन रखना है या नहीं यह अभी तय नहीं है।",
+   "phrases": {
+    "deadline": "नया बैच शुरू होने से पहले",
+    "content": "गाड़ियों की फोटो और रेट लिस्ट मैं दे दूंगा",
+    "pages": "",
+    "undecided": "होम डिलीवरी ट्रैकिंग का ऑप्शन रखना है या नहीं यह अभी तय नहीं है",
+    "vague": "सुंदर"
+   }
+  },
+  {
+   "id": "L10",
+   "form": "Hindi typed in English letters",
+   "business": "bakery",
+   "deadline": "exact",
+   "content": "client",
+   "pages": "none",
+   "undecided": "customer reviews",
+   "vague": false,
+   "text": "Bhai, hamare bakery ke liye ek website banwani hai. Pure veg cakes aur pastries ki list rahegi. Photos aur text content main khud send kar dunga. 25th August tak ready ho sakti hai kya? Customer reviews ka option daalna hai ya nahi abhi confirm nahi hai.",
+   "phrases": {
+    "deadline": "25th August tak",
+    "content": "Photos aur text content main khud send kar dunga",
+    "pages": "",
+    "undecided": "Customer reviews ka option daalna hai ya nahi abhi confirm nahi hai",
+    "vague": ""
+   }
+  },
+  {
+   "id": "L11",
+   "form": "Telugu in Telugu script",
+   "business": "event decorator",
+   "deadline": "soft",
+   "content": "none",
+   "pages": "none",
+   "undecided": "live chat",
+   "vague": true,
+   "text": "హలో అండీ, మా ఈవెంట్ డెకోరేషన్ బిజినెస్ కోసం ఒక వెబ్‌సైట్ కావాలి. పెళ్లిళ్లు, బర్త్‌డే డెకోరేషన్స్ ఫోటోలు పెట్టాలి. రాబోయే దసరా పండుగ లోపు సైట్ లైవ్ అయితే బాగుంటుంది. సైట్ చూడటానికి చాలా గ్రాండ్ గా ఉండాలి. లైవ్ చాట్ ఆప్షన్ పెట్టాలా వద్దా అనేది ఇంకా డిసైడ్ అవ్వలేదు.",
+   "phrases": {
+    "deadline": "రాబోయే దసరా పండుగ లోపు",
+    "content": "",
+    "pages": "",
+    "undecided": "లైవ్ చాట్ ఆప్షన్ పెట్టాలా వద్దా అనేది ఇంకా డిసైడ్ అవ్వలేదు",
+    "vague": "చాలా గ్రాండ్ గా"
+   }
+  },
+  {
+   "id": "L12",
+   "form": "Telugu typed in English letters",
+   "business": "wedding photographer",
+   "deadline": "soft",
+   "content": "none",
+   "pages": "names",
+   "undecided": null,
+   "vague": false,
+   "text": "Hi bro, na wedding photography business ki website kavali. Muhurthala season start ayye lopu ready cheyali. Home page, Portfolio page, aur Contact us page undali. Candid shots mariyu candid video packages detail ga pettali.",
+   "phrases": {
+    "deadline": "Muhurthala season start ayye lopu",
+    "content": "",
+    "pages": "Home page, Portfolio page, aur Contact us page",
+    "undecided": "",
+    "vague": ""
+   }
+  },
+  {
+   "id": "L13",
+   "form": "Hindi in Devanagari script",
+   "business": "mobile repair shop",
+   "deadline": "soft",
+   "content": "builder",
+   "pages": "none",
+   "undecided": "a booking form",
+   "vague": true,
+   "text": "नमस्ते, हमारी मोबाइल रिपेयर शॉप के लिए एक वेबसाइट बनानी है। दिवाली से पहले साइट लाइव करनी है ताकि नए कस्टमर आ सकें। वेबसाइट देखने में एकदम स्टाइलिश लगनी चाहिए। कंटेंट और इमेजेस सब आपको ही अरेंज करना पड़ेगा। बुकिंग फॉर्म रखना है या नहीं, यह अभी तय नहीं किया है।",
+   "phrases": {
+    "deadline": "दिवाली से पहले",
+    "content": "कंटेंट और इमेजेस सब आपको ही अरेंज करना पड़ेगा",
+    "pages": "",
+    "undecided": "बुकिंग फॉर्म रखना है या नहीं, यह अभी तय नहीं किया है",
+    "vague": "एकदम स्टाइलिश"
+   }
+  },
+  {
+   "id": "L14",
+   "form": "Hindi typed in English letters",
+   "business": "saree shop",
+   "deadline": "none",
+   "content": "none",
+   "pages": "count",
+   "undecided": "a booking form",
+   "vague": true,
+   "text": "Hello, hamare saree showroom ke liye website chahiye. Banarasi aur Kanjeevaram sarees ki dukan hai hamari. Website bilkul premium look wali honi chahiye. Kul mila kar 4 pages hone chahiye. Booking form shamil karein ya nahi ye abhi decide nahi hua hai.",
+   "phrases": {
+    "deadline": "",
+    "content": "",
+    "pages": "4 pages",
+    "undecided": "Booking form shamil karein ya nahi ye abhi decide nahi hua hai",
+    "vague": "premium look wali"
+   }
+  },
+  {
+   "id": "L15",
+   "form": "Telugu in Telugu script",
+   "business": "travel agency",
+   "deadline": "none",
+   "content": "none",
+   "pages": "count",
+   "undecided": "a blog",
+   "vague": true,
+   "text": "నమస్తే అండీ, మా ట్రావెల్ ఏజెన్సీకి వెబ్‌సైట్ డిజైన్ చేయాలి. తిరుపతి మరియు అరకు టూర్ ప్యాకేజీలు అందులో చూపించాలి. వెబ్‌సైట్ చూడటానికి చాలా కలర్‌ఫుల్‌గా ఉండాలి. మొత్తం 5 పేజీలు ఉండాలి. ప్రత్యేకంగా బ్లాగ్ సెక్షన్ పెట్టాలా వద్దా అనేది ఇంకా అనుకోలేదు.",
+   "phrases": {
+    "deadline": "",
+    "content": "",
+    "pages": "మొత్తం 5 పేజీలు",
+    "undecided": "బ్లాగ్ సెక్షన్ పెట్టాలా వద్దా అనేది ఇంకా అనుకోలేదు",
+    "vague": "చాలా కలర్‌ఫుల్‌గా"
+   }
+  },
+  {
+   "id": "L16",
+   "form": "Telugu typed in English letters",
+   "business": "beauty parlour",
+   "deadline": "none",
+   "content": "client",
+   "pages": "none",
+   "undecided": "a blog",
+   "vague": true,
+   "text": "Hi, ma beauty parlour ki website kavali. Facial and bridal makeup rates vuntayi. Site chudataniki chala stylish ga undali. Photos mariyu text details anni nene isthanu. Blog section add cheyalo ledo inka decide kaledu.",
+   "phrases": {
+    "deadline": "",
+    "content": "Photos mariyu text details anni nene isthanu",
+    "pages": "",
+    "undecided": "Blog section add cheyalo ledo inka decide kaledu",
+    "vague": "chala stylish ga"
+   }
+  },
+  {
+   "id": "L17",
+   "form": "Hindi in Devanagari script",
+   "business": "hardware store",
+   "deadline": "none",
+   "content": "builder",
+   "pages": "count",
+   "undecided": "a booking form",
+   "vague": true,
+   "text": "हेलो भाई, हमारी हार्डवेयर और पेंट की दुकान के लिए वेबसाइट बनानी है। एशियाई पेंट्स और नल-फिटिंग के सामान की जानकारी देनी है। वेबसाइट काफी मॉडर्न दिखनी चाहिए। सारा टेक्स्ट और फोटो आप खुद तैयार कर लेना। इसमें 3 पेज होने चाहिए। ऑनलाइन बुकिंग फॉर्म जोड़ना है या नहीं, यह अभी फिक्स नहीं है।",
+   "phrases": {
+    "deadline": "",
+    "content": "सारा टेक्स्ट और फोटो आप खुद तैयार कर लेना",
+    "pages": "3 पेज",
+    "undecided": "ऑनलाइन बुकिंग फॉर्म जोड़ना है या नहीं, यह अभी फिक्स नहीं है",
+    "vague": "काफी मॉडर्न"
+   }
+  },
+  {
+   "id": "L18",
+   "form": "Hindi typed in English letters",
+   "business": "real estate agent",
+   "deadline": "none",
+   "content": "client",
+   "pages": "none",
+   "undecided": "home delivery tracking",
+   "vague": true,
+   "text": "Bhai, hamare real estate business ke liye ek website chahiye. Commercial aur residential plots list karne hain. Website lene me bohot attractive lagni chahiye. Property details aur photos main aapko bhej dunga. Delivery tracking option rakhna hai ya nahi ye abhi decided nahi hai.",
+   "phrases": {
+    "deadline": "",
+    "content": "Property details aur photos main aapko bhej dunga",
+    "pages": "",
+    "undecided": "Delivery tracking option rakhna hai ya nahi ye abhi decided nahi hai",
+    "vague": "bohot attractive"
+   }
+  },
+  {
+   "id": "L19",
+   "form": "Telugu in Telugu script",
+   "business": "tiffin service",
+   "deadline": "none",
+   "content": "client",
+   "pages": "count",
+   "undecided": "a booking form",
+   "vague": true,
+   "text": "నమస్తే అండి, మేము కూకట్‌పల్లిలో హోమ్‌మేడ్ టిఫిన్ సర్వీస్ నడుపుతున్నాము. మా బిజినెస్ కోసం మొత్తం 3 పేజీలు ఉన్న వెబ్‌సైట్ కావాలి. వెబ్‌సైట్ చాలా ఆకర్షణీయంగా ఉండాలి. నేనే లంచ్ అండ్ డిన్నర్ మెనూ ఫోటోలు, వివరాలు ఇస్తాను. సైట్‌లో ఆన్‌లైన్ బుకింగ్ ఫారమ్ పెట్టాలా వద్దా అని ఇంకా డిసైడ్ అవ్వలేదు.",
+   "phrases": {
+    "deadline": "",
+    "content": "నేనే లంచ్ అండ్ డిన్నర్ మెనూ ఫోటోలు, వివరాలు ఇస్తాను",
+    "pages": "మొత్తం 3 పేజీలు",
+    "undecided": "ఆన్‌లైన్ బుకింగ్ ఫారమ్ పెట్టాలా వద్దా అని ఇంకా డిసైడ్ అవ్వలేదు",
+    "vague": "ఆకర్షణీయంగా"
+   }
+  },
+  {
+   "id": "L20",
+   "form": "Telugu typed in English letters",
+   "business": "coaching institute",
+   "deadline": "soft",
+   "content": "none",
+   "pages": "names",
+   "undecided": "a blog",
+   "vague": false,
+   "text": "Namaste sir, memu Vijayawada lo EAMCET and NEET coaching institute naduputunnamu. Inter exams start ayye lopu site ready avvali. Maku Home page, Courses page, and Contact page kavali. Site lo blog section pettalo ledo inka decide avvaledu.",
+   "phrases": {
+    "deadline": "Inter exams start ayye lopu",
+    "content": "",
+    "pages": "Home page, Courses page, and Contact page",
+    "undecided": "blog section pettalo ledo inka decide avvaledu",
+    "vague": ""
+   }
+  },
+  {
+   "id": "L21",
+   "form": "Hindi in Devanagari script",
+   "business": "organic farm",
+   "deadline": "exact",
+   "content": "client",
+   "pages": "count",
+   "undecided": "online payment",
+   "vague": true,
+   "text": "नमस्ते, हम जयपुर में ताज़ा ऑर्गेनिक सब्जि़यों की डिलीवरी करते हैं। हमें 4 पेज की वेबसाइट बनानी है और डिजाइन एकदम शानदार होना चाहिए। सब्जियों की फोटो और कंटेंट मैं खुद दूंगा। ऑनलाइन पेमेंट का ऑप्शन रखना है या नहीं यह अभी तय नहीं हुआ है। 15 अक्टूबर तक वेबसाइट तैयार चाहिए।",
+   "phrases": {
+    "deadline": "15 अक्टूबर तक",
+    "content": "सब्जियों की फोटो और कंटेंट मैं खुद दूंगा",
+    "pages": "4 पेज",
+    "undecided": "ऑनलाइन पेमेंट का ऑप्शन रखना है या नहीं यह अभी तय नहीं हुआ है",
+    "vague": "शानदार"
+   }
+  },
+  {
+   "id": "L22",
+   "form": "Hindi typed in English letters",
+   "business": "yoga studio",
+   "deadline": "soft",
+   "content": "builder",
+   "pages": "count",
+   "undecided": "online payment",
+   "vague": true,
+   "text": "Hello sir, hum South Delhi me Hatha yoga classes chalate hain morning aur evening batches ke liye. Kul 5 pages hone chahiye aur site ka look ekdam classy lagna chahiye. Content aur photos aap hi arrange kar dena. Online payment gateway lagana hai ya nahi ye abhi decide nahi kiya hai. International Yoga Day se pehle website launch karni hai.",
+   "phrases": {
+    "deadline": "International Yoga Day se pehle",
+    "content": "Content aur photos aap hi arrange kar dena",
+    "pages": "Kul 5 pages",
+    "undecided": "Online payment gateway lagana hai ya nahi ye abhi decide nahi kiya hai",
+    "vague": "classy"
+   }
+  },
+  {
+   "id": "L23",
+   "form": "Telugu in Telugu script",
+   "business": "gym",
+   "deadline": "soft",
+   "content": "builder",
+   "pages": "count",
+   "undecided": "customer reviews",
+   "vague": false,
+   "text": "నమస్కారం అండి, మేము గుంటూరులో పర్సనల్ ట్రైనింగ్ మరియు వెయిట్ లాస్ జిమ్ నడుపుతున్నాము. మొత్తం 4 పేజీలు చేయాలి. సైట్ లోకి కావాల్సిన మ్యాటర్ మరియు ఇమేజెస్ మీరే తయారు చేసి పెట్టాలి. కస్టమర్ రివ్యూస్ సెక్షన్ ఉంచాలా వద్దా అని ఇంకా తీర్మానించలేదు. న్యూ ఇయర్ ఆఫర్లు మొదలయ్యేలోపు సైట్ రెడీ అవ్వాలి.",
+   "phrases": {
+    "deadline": "న్యూ ఇయర్ ఆఫర్లు మొదలయ్యేలోపు",
+    "content": "మ్యాటర్ మరియు ఇమేజెస్ మీరే తయారు చేసి పెట్టాలి",
+    "pages": "మొత్తం 4 పేజీలు",
+    "undecided": "కస్టమర్ రివ్యూస్ సెక్షన్ ఉంచాలా వద్దా అని ఇంకా తీర్మానించలేదు",
+    "vague": ""
+   }
+  },
+  {
+   "id": "L24",
+   "form": "Telugu typed in English letters",
+   "business": "book shop",
+   "deadline": "none",
+   "content": "none",
+   "pages": "none",
+   "undecided": "customer reviews",
+   "vague": true,
+   "text": "Hi, memu Vizag lo competitive exam books aur novels ammutamu. Ma shop kosam website chala neat ga undali. Site lo customer reviews section pettalo ledo inka final avvaledu.",
+   "phrases": {
+    "deadline": "",
+    "content": "",
+    "pages": "",
+    "undecided": "customer reviews section pettalo ledo inka final avvaledu",
+    "vague": "neat ga"
+   }
+  },
+  {
+   "id": "L25",
+   "form": "Hindi in Devanagari script",
+   "business": "dental clinic",
+   "deadline": "exact",
+   "content": "builder",
+   "pages": "count",
+   "undecided": "a booking form",
+   "vague": true,
+   "text": "नमस्ते डॉक्टर साहब, हमारा लखनऊ में रूट केनाल और टीथ व्हाइटनिंग का क्लिनिक है। हमें कुल 3 पेज की वेबसाइट चाहिए और वेबसाइट दिखने में काफी प्रोफेशनल लगनी चाहिए। टेक्स्ट और इमेजेस आप ही तैयार कर लेना। अपॉइंटमेंट बुकिंग फॉर्म रखना है या नहीं यह अभी तय नहीं है। 20 दिन के अंदर काम पूरा होना चाहिए।",
+   "phrases": {
+    "deadline": "20 दिन के अंदर",
+    "content": "टेक्स्ट और इमेजेस आप ही तैयार कर लेना",
+    "pages": "कुल 3 पेज",
+    "undecided": "अपॉइंटमेंट बुकिंग फॉर्म रखना है या नहीं यह अभी तय नहीं है",
+    "vague": "प्रोफेशनल"
+   }
+  },
+  {
+   "id": "L26",
+   "form": "Hindi typed in English letters",
+   "business": "village school",
+   "deadline": "exact",
+   "content": "builder",
+   "pages": "count",
+   "undecided": null,
+   "vague": true,
+   "text": "Namaste ji, hum Kanpur ke paas ek village school chalate hain jahan 1st se 10th class tak education di jati hai. Total 4 pages ki website banani hai aur look kafi attractive hona chahiye. School ke photos aur text sab aapko hi arrange karna padega. 30 November tak website completely ready honi chahiye.",
+   "phrases": {
+    "deadline": "30 November tak",
+    "content": "School ke photos aur text sab aapko hi arrange karna padega",
+    "pages": "Total 4 pages",
+    "undecided": "",
+    "vague": "attractive"
+   }
+  },
+  {
+   "id": "L27",
+   "form": "Telugu in Telugu script",
+   "business": "driving school",
+   "deadline": "soft",
+   "content": "none",
+   "pages": "count",
+   "undecided": "live chat",
+   "vague": true,
+   "text": "నమస్తే అండి, వరంగల్‌లో ఫోర్ వీలర్ డ్రైవింగ్ స్కూల్ నడుపుతున్నాం, RTO లైసెన్స్ సహాయం కూడా అందిస్తాం. మాకు మొత్తం 3 పేజీలు ఉండాలి. సైట్ డిజైన్ చాలా గ్రాండ్‌గా ఉండాలి. సైట్‌లో లైవ్ చాట్ ఆప్షన్ పెట్టాలా లేదా అన్నది ఇంకా డిసైడ్ చేయలేదు. సమ్మర్ క్యాంప్స్ ప్రారంభమయ్యే లోపు వెబ్‌సైట్ లాంచ్ అవ్వాలి.",
+   "phrases": {
+    "deadline": "సమ్మర్ క్యాంప్స్ ప్రారంభమయ్యే లోపు",
+    "content": "",
+    "pages": "మొత్తం 3 పేజీలు",
+    "undecided": "లైవ్ చాట్ ఆప్షన్ పెట్టాలా లేదా అన్నది ఇంకా డిసైడ్ చేయలేదు",
+    "vague": "గ్రాండ్‌గా"
+   }
+  },
+  {
+   "id": "L28",
+   "form": "Telugu typed in English letters",
+   "business": "bakery",
+   "deadline": "soft",
+   "content": "builder",
+   "pages": "none",
+   "undecided": "a video on the home page",
+   "vague": false,
+   "text": "Namaste! Nadi bakery business undi, fresh cakes and pastries ammutamu. Ma website kosam photos, matter meere arrange cheyali. Home page lo video pettala odda anedi inka decide avaledu. Next month ma store anniversary undi, a lopala ready ayithe bauntundi.",
+   "phrases": {
+    "deadline": "Next month ma store anniversary undi, a lopala",
+    "content": "photos, matter meere arrange cheyali",
+    "pages": "",
+    "undecided": "Home page lo video pettala odda anedi inka decide avaledu",
+    "vague": ""
+   }
+  },
+  {
+   "id": "L29",
+   "form": "Hindi in Devanagari script",
+   "business": "event decorator",
+   "deadline": "soft",
+   "content": "builder",
+   "pages": "count",
+   "undecided": null,
+   "vague": true,
+   "text": "नमस्ते! हमारा इवेंट डेकोरेशन का काम है, स्टेज और फ्लावर डेकोरेशन करते हैं। हमें एक बहुत ही आकर्षक वेबसाइट चाहिए जिसमें 5 पेजेस हों। वेबसाइट की फोटो और कंटेंट आप ही लिख और सेट कर देना। शादी का सीजन शुरू होने से पहले साइट लाइव करनी है।",
+   "phrases": {
+    "deadline": "शादी का सीजन शुरू होने से पहले",
+    "content": "फोटो और कंटेंट आप ही लिख और सेट कर देना",
+    "pages": "5 पेजेस",
+    "undecided": "",
+    "vague": "आकर्षक"
+   }
+  },
+  {
+   "id": "L30",
+   "form": "Hindi typed in English letters",
+   "business": "wedding photographer",
+   "deadline": "exact",
+   "content": "builder",
+   "pages": "count",
+   "undecided": null,
+   "vague": false,
+   "text": "Hello, mera wedding photography ka studio hai. Mujhe total 4 pages ki website banwani hai. Website ka saara text aur images aapko hi manage karna hoga. 25th October tak site completely ready chahiye.",
+   "phrases": {
+    "deadline": "25th October tak",
+    "content": "saara text aur images aapko hi manage karna hoga",
+    "pages": "4 pages",
+    "undecided": "",
+    "vague": ""
+   }
+  },
+  {
+   "id": "L31",
+   "form": "Telugu in Telugu script",
+   "business": "mobile repair shop",
+   "deadline": "soft",
+   "content": "client",
+   "pages": "none",
+   "undecided": "a second language",
+   "vague": true,
+   "text": "నమస్తే అండీ, మాది మొబైల్ రిపేర్ షాప్. వెబ్‌సైట్ చాలా గ్రాండ్‌గా కనిపించాలి. మా షాప్ ఫోటోలు మరియు వివరాలు మేమే ఇస్తాము. సైట్‌లో సెకండ్ లాంగ్వేజ్ పెట్టాలా వద్దా అనేది ఇంకా డిసైడ్ చేయలేదు. ఉగాది పండుగ లోపు సైట్ రెడీ అయితే బాగుంటుంది.",
+   "phrases": {
+    "deadline": "ఉగాది పండుగ లోపు",
+    "content": "మా షాప్ ఫోటోలు మరియు వివరాలు మేమే ఇస్తాము",
+    "pages": "",
+    "undecided": "సెకండ్ లాంగ్వేజ్ పెట్టాలా వద్దా అనేది ఇంకా డిసైడ్ చేయలేదు",
+    "vague": "గ్రాండ్‌గా"
+   }
+  },
+  {
+   "id": "L32",
+   "form": "Telugu typed in English letters",
+   "business": "saree shop",
+   "deadline": "soft",
+   "content": "none",
+   "pages": "names",
+   "undecided": "home delivery tracking",
+   "vague": true,
+   "text": "Hi bro, nenu Kanchipuram sarees amme shop naduputunnanu. Maaku Home page, Saree Collection page, mariyu Contact page tho site kavali, adhi chala stylish ga undali. Delivery tracking feature pettala odda anedi inka decide avvaledu. Dasara festival kalla website setup aypovala.",
+   "phrases": {
+    "deadline": "Dasara festival kalla",
+    "content": "",
+    "pages": "Home page, Saree Collection page, mariyu Contact page",
+    "undecided": "Delivery tracking feature pettala odda anedi inka decide avvaledu",
+    "vague": "stylish"
+   }
+  },
+  {
+   "id": "L33",
+   "form": "Hindi in Devanagari script",
+   "business": "travel agency",
+   "deadline": "soft",
+   "content": "builder",
+   "pages": "none",
+   "undecided": "online payment",
+   "vague": false,
+   "text": "नमस्कार, हमारी ट्रैवल एजेंसी है जो टूर पैकेज बुक करती है। वेबसाइट का सारा कंटेंट और इमेजेस आपको ही तैयार करने होंगे। ऑनलाइन पेमेंट का फीचर रखना है या नहीं, ये अभी तय नहीं हुआ है। नए साल के टूर सीजन से पहले साइट बन जानी चाहिए।",
+   "phrases": {
+    "deadline": "नए साल के टूर सीजन से पहले",
+    "content": "कंटेंट और इमेजेस आपको ही तैयार करने होंगे",
+    "pages": "",
+    "undecided": "ऑनलाइन पेमेंट का फीचर रखना है या नहीं, ये अभी तय नहीं हुआ है",
+    "vague": ""
+   }
+  },
+  {
+   "id": "L34",
+   "form": "Hindi typed in English letters",
+   "business": "beauty parlour",
+   "deadline": "none",
+   "content": "none",
+   "pages": "none",
+   "undecided": "online payment",
+   "vague": true,
+   "text": "Hello, mera ek beauty parlour aur spa hai. Mujhe ek bilkul fancy look wali website banwani hai. Online payment gateway add karna hai ya nahi, ye abhi decide nahi kiya hai. Hair care aur skin care services listing karni hai.",
+   "phrases": {
+    "deadline": "",
+    "content": "",
+    "pages": "",
+    "undecided": "Online payment gateway add karna hai ya nahi, ye abhi decide nahi kiya hai",
+    "vague": "fancy"
+   }
+  },
+  {
+   "id": "L35",
+   "form": "Telugu in Telugu script",
+   "business": "hardware store",
+   "deadline": "soft",
+   "content": "builder",
+   "pages": "names",
+   "undecided": "home delivery tracking",
+   "vague": false,
+   "text": "నమస్తే, మాది హార్డ్‌వేర్ మరియు పెయింట్స్ షాప్. మాకు హోమ్ పేజీ, ప్రొడక్ట్స్ పేజీ మరియు కాంటాక్ట్ పేజీ అని మూడు పేజీలు కావాలి. సైట్‌లోని మేటర్ మరియు ఫోటోలు మీరే తయారు చేయాలి. హోమ్ డెలివరీ ట్రాకింగ్ ఆప్షన్ పెట్టాలా వద్దా అని ఇంకా ఆలోచిస్తున్నాము. సంక్రాంతి లోపు వెబ్‌సైట్ స్టార్ట్ అయితే బాగుంటుంది.",
+   "phrases": {
+    "deadline": "సంక్రాంతి లోపు",
+    "content": "సైట్‌లోని మేటర్ మరియు ఫోటోలు మీరే తయారు చేయాలి",
+    "pages": "హోమ్ పేజీ, ప్రొడక్ట్స్ పేజీ మరియు కాంటాక్ట్ పేజీ",
+    "undecided": "హోమ్ డెలివరీ ట్రాకింగ్ ఆప్షన్ పెట్టాలా వద్దా అని ఇంకా ఆలోచిస్తున్నాము",
+    "vague": ""
+   }
+  },
+  {
+   "id": "L36",
+   "form": "Telugu typed in English letters",
+   "business": "real estate agent",
+   "deadline": "exact",
+   "content": "client",
+   "pages": "count",
+   "undecided": "a booking form",
+   "vague": true,
+   "text": "Namaste sir, nenu plot sales aur open lands real estate business chestanu. Site chala premium look lo undali, total 4 pages kavali. Text mariyu plot photos nene isthanu. Online booking form pettala vadda anedi inka final kaledu. November 15th lopu complete chesi ivvali.",
+   "phrases": {
+    "deadline": "November 15th lopu",
+    "content": "Text mariyu plot photos nene isthanu",
+    "pages": "4 pages",
+    "undecided": "Online booking form pettala vadda anedi inka final kaledu",
+    "vague": "premium"
+   }
+  }
+ ]
+}

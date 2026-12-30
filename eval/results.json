@@ -1,5 +1,5 @@
 {
- "date": "2026-12-25",
+ "date": "2026-12-30",
  "total": 30,
  "baseline": {
   "deadline": 29,
@@ -79,8 +79,8 @@
  "model": {
   "name": "gemini-3.5-flash-lite",
   "failed": 0,
-  "rejectedQuotes": 1,
-  "medianSeconds": 5.1,
+  "rejectedQuotes": 2,
+  "medianSeconds": 2.6,
   "posts": 30,
   "fields": {
    "deadline": {
@@ -89,14 +89,14 @@
     "falseConfirmed": 0
    },
    "content": {
-    "correct": 28,
-    "missedDetail": 0,
-    "falseConfirmed": 2
+    "correct": 26,
+    "missedDetail": 1,
+    "falseConfirmed": 3
    },
    "pages": {
     "correct": 25,
-    "missedDetail": 2,
-    "falseConfirmed": 3
+    "missedDetail": 4,
+    "falseConfirmed": 1
    },
    "acceptance": {
     "correct": 29,
@@ -104,16 +104,11 @@
     "falseConfirmed": 1
    }
   },
-  "confirmed": 258,
-  "quotesFound": 258,
+  "confirmed": 230,
+  "quotesFound": 230,
   "mistakes": [
    {
-    "id": 40883512,
-    "field": "pages",
-    "kind": "false"
-   },
-   {
-    "id": 40883454,
+    "id": 40883481,
     "field": "pages",
     "kind": "missed"
    },
@@ -121,6 +116,16 @@
     "id": 40883176,
     "field": "acceptance",
     "kind": "false"
+   },
+   {
+    "id": 40883037,
+    "field": "content",
+    "kind": "false"
+   },
+   {
+    "id": 40882762,
+    "field": "pages",
+    "kind": "missed"
    },
    {
     "id": 40882721,
@@ -133,9 +138,14 @@
     "kind": "false"
    },
    {
-    "id": 40882652,
+    "id": 40882617,
+    "field": "content",
+    "kind": "missed"
+   },
+   {
+    "id": 40882617,
     "field": "pages",
-    "kind": "false"
+    "kind": "missed"
    },
    {
     "id": 40882595,
