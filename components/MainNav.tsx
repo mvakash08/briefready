@@ -7,6 +7,7 @@ import { Icon } from "./icons";
 export default function MainNav() {
   const path = usePathname();
   const here = (href: string) => (path === href ? "page" : undefined);
+  if (path === "/confirm") return null; // A client who opens a link has one job there.
   return (
     <nav aria-label="Main">
       <Link href="/accuracy" aria-current={here("/accuracy")} className="nav-more">Accuracy</Link>

@@ -57,7 +57,7 @@ export function readByRules(messages: Message[]): { projectType: ProjectType; po
 }
 
 export interface OpenItem { id: string; topic: Topic; question: string }
-export interface RawAnswer { openId: string; text: string; quote: string; settled: boolean }
+export interface RawAnswer { openId: string; text: string; quote: string; settled: boolean; /** Set when each answer is its own message */ messageId?: string }
 
 /** Matches numbered answers to numbered questions, then falls back to topics. */
 export function answersByRules(open: OpenItem[], reply: Message[]): RawAnswer[] {

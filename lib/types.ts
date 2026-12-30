@@ -16,10 +16,21 @@ export interface Point {
   /** The client's words agreeing to something the builder suggested */
   agreement?: Quote;
   reason?: string;
-  kind?: "style" | "date" | "suggestion" | "check" | "shortened";
+  kind?: "style" | "date" | "suggestion" | "check" | "shortened" | "rejected";
   /** Set when a person, not the review, decided the status or wording */
   byUser?: boolean;
+  /** Date the client accepted this point through a confirmation link */
+  accepted?: string;
 }
+export const CHANGE_KINDS = ["new", "changed", "conflict", "removed"] as const;
+export type ChangeKind = (typeof CHANGE_KINDS)[number];
+/** Something a later message says that differs from the brief. The user decides. */
+export interface Change {
+  id: string; kind: ChangeKind; pointId?: string;
+  before?: Point; after?: Point; quote?: Quote; note?: string;
+  at: string; round: number; state: "open" | "accepted" | "refused"; decidedAt?: string;
+}
+export interface HistoryEntry { at: string; text: string }
 export interface Question { id: string; pointIds: string[]; text: string; priority: 1 | 2 | 3 }
 export type Engine = "claude" | "gemini" | "rules";
 export interface ReviewResult { projectType: ProjectType; points: Point[]; engine: Engine; notice?: string; rejectedQuotes: number }

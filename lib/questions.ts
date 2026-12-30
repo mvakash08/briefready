@@ -16,6 +16,8 @@ export function buildQuestions(points: Point[]): Question[] {
     if (p.status === "missing") {
       const need = needOf(p.topic);
       out.push({ id: `q-${p.id}`, pointIds: [p.id], text: need?.question ?? `Can you tell me more about this: ${p.text}?`, priority: need?.priority ?? 2 });
+    } else if (p.kind === "rejected") {
+      out.push({ id: `q-${p.id}`, pointIds: [p.id], text: `You said this is not right: ${q(p.text)}. What should it be?`, priority: 1 });
     } else if (p.kind === "suggestion") {
       out.push({ id: `q-${p.id}`, pointIds: [p.id], text: `Should this be part of the project: ${p.text.replace(/[.?!]+$/, "")}?`, priority: 2 });
     } else {

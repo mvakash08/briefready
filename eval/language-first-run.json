@@ -1,0 +1,439 @@
+{
+ "date": "2026-12-30",
+ "writer": "gemini-3.5-flash",
+ "model": "gemini-3.5-flash-lite",
+ "total": 36,
+ "reviewed": {
+  "requests": 36,
+  "checks": {
+   "deadline": {
+    "correct": 33,
+    "total": 36
+   },
+   "content": {
+    "correct": 36,
+    "total": 36
+   },
+   "pages": {
+    "correct": 36,
+    "total": 36
+   },
+   "undecided": {
+    "correct": 31,
+    "total": 31
+   },
+   "vague": {
+    "correct": 22,
+    "total": 24
+   }
+  },
+  "forms": {
+   "Hindi in Devanagari script": {
+    "correct": 40,
+    "total": 40
+   },
+   "Hindi typed in English letters": {
+    "correct": 40,
+    "total": 41
+   },
+   "Telugu in Telugu script": {
+    "correct": 40,
+    "total": 43
+   },
+   "Telugu typed in English letters": {
+    "correct": 38,
+    "total": 39
+   }
+  },
+  "mistakes": [
+   {
+    "id": "L07",
+    "form": "Telugu in Telugu script",
+    "check": "deadline",
+    "got": "soft",
+    "want": "exact"
+   },
+   {
+    "id": "L07",
+    "form": "Telugu in Telugu script",
+    "check": "vague",
+    "got": "not flagged",
+    "want": "unclear"
+   },
+   {
+    "id": "L10",
+    "form": "Hindi typed in English letters",
+    "check": "deadline",
+    "got": "soft",
+    "want": "exact"
+   },
+   {
+    "id": "L15",
+    "form": "Telugu in Telugu script",
+    "check": "vague",
+    "got": "not flagged",
+    "want": "unclear"
+   },
+   {
+    "id": "L36",
+    "form": "Telugu typed in English letters",
+    "check": "deadline",
+    "got": "soft",
+    "want": "exact"
+   }
+  ]
+ },
+ "rules": {
+  "requests": 36,
+  "checks": {
+   "deadline": {
+    "correct": 30,
+    "total": 36
+   },
+   "content": {
+    "correct": 23,
+    "total": 36
+   },
+   "pages": {
+    "correct": 35,
+    "total": 36
+   },
+   "undecided": {
+    "correct": 17,
+    "total": 31
+   },
+   "vague": {
+    "correct": 14,
+    "total": 24
+   }
+  },
+  "forms": {
+   "Hindi in Devanagari script": {
+    "correct": 30,
+    "total": 40
+   },
+   "Hindi typed in English letters": {
+    "correct": 33,
+    "total": 41
+   },
+   "Telugu in Telugu script": {
+    "correct": 26,
+    "total": 43
+   },
+   "Telugu typed in English letters": {
+    "correct": 30,
+    "total": 39
+   }
+  },
+  "mistakes": [
+   {
+    "id": "L01",
+    "form": "Hindi in Devanagari script",
+    "check": "content",
+    "got": "missing",
+    "want": "stated"
+   },
+   {
+    "id": "L02",
+    "form": "Hindi typed in English letters",
+    "check": "undecided",
+    "got": "confirmed",
+    "want": "unclear"
+   },
+   {
+    "id": "L03",
+    "form": "Telugu in Telugu script",
+    "check": "undecided",
+    "got": "not found",
+    "want": "unclear"
+   },
+   {
+    "id": "L03",
+    "form": "Telugu in Telugu script",
+    "check": "vague",
+    "got": "not flagged",
+    "want": "unclear"
+   },
+   {
+    "id": "L04",
+    "form": "Telugu typed in English letters",
+    "check": "content",
+    "got": "missing",
+    "want": "stated"
+   },
+   {
+    "id": "L07",
+    "form": "Telugu in Telugu script",
+    "check": "deadline",
+    "got": "none",
+    "want": "exact"
+   },
+   {
+    "id": "L07",
+    "form": "Telugu in Telugu script",
+    "check": "undecided",
+    "got": "not found",
+    "want": "unclear"
+   },
+   {
+    "id": "L07",
+    "form": "Telugu in Telugu script",
+    "check": "vague",
+    "got": "not flagged",
+    "want": "unclear"
+   },
+   {
+    "id": "L08",
+    "form": "Telugu typed in English letters",
+    "check": "undecided",
+    "got": "not found",
+    "want": "unclear"
+   },
+   {
+    "id": "L09",
+    "form": "Hindi in Devanagari script",
+    "check": "undecided",
+    "got": "not found",
+    "want": "unclear"
+   },
+   {
+    "id": "L10",
+    "form": "Hindi typed in English letters",
+    "check": "deadline",
+    "got": "soft",
+    "want": "exact"
+   },
+   {
+    "id": "L10",
+    "form": "Hindi typed in English letters",
+    "check": "undecided",
+    "got": "confirmed",
+    "want": "unclear"
+   },
+   {
+    "id": "L11",
+    "form": "Telugu in Telugu script",
+    "check": "undecided",
+    "got": "not found",
+    "want": "unclear"
+   },
+   {
+    "id": "L11",
+    "form": "Telugu in Telugu script",
+    "check": "vague",
+    "got": "not flagged",
+    "want": "unclear"
+   },
+   {
+    "id": "L13",
+    "form": "Hindi in Devanagari script",
+    "check": "content",
+    "got": "missing",
+    "want": "stated"
+   },
+   {
+    "id": "L13",
+    "form": "Hindi in Devanagari script",
+    "check": "vague",
+    "got": "not flagged",
+    "want": "unclear"
+   },
+   {
+    "id": "L15",
+    "form": "Telugu in Telugu script",
+    "check": "vague",
+    "got": "not flagged",
+    "want": "unclear"
+   },
+   {
+    "id": "L16",
+    "form": "Telugu typed in English letters",
+    "check": "vague",
+    "got": "not flagged",
+    "want": "unclear"
+   },
+   {
+    "id": "L17",
+    "form": "Hindi in Devanagari script",
+    "check": "content",
+    "got": "missing",
+    "want": "stated"
+   },
+   {
+    "id": "L17",
+    "form": "Hindi in Devanagari script",
+    "check": "undecided",
+    "got": "confirmed",
+    "want": "unclear"
+   },
+   {
+    "id": "L18",
+    "form": "Hindi typed in English letters",
+    "check": "undecided",
+    "got": "not found",
+    "want": "unclear"
+   },
+   {
+    "id": "L22",
+    "form": "Hindi typed in English letters",
+    "check": "content",
+    "got": "missing",
+    "want": "stated"
+   },
+   {
+    "id": "L23",
+    "form": "Telugu in Telugu script",
+    "check": "deadline",
+    "got": "none",
+    "want": "soft"
+   },
+   {
+    "id": "L23",
+    "form": "Telugu in Telugu script",
+    "check": "content",
+    "got": "missing",
+    "want": "stated"
+   },
+   {
+    "id": "L23",
+    "form": "Telugu in Telugu script",
+    "check": "undecided",
+    "got": "not found",
+    "want": "unclear"
+   },
+   {
+    "id": "L25",
+    "form": "Hindi in Devanagari script",
+    "check": "content",
+    "got": "missing",
+    "want": "stated"
+   },
+   {
+    "id": "L26",
+    "form": "Hindi typed in English letters",
+    "check": "content",
+    "got": "missing",
+    "want": "stated"
+   },
+   {
+    "id": "L27",
+    "form": "Telugu in Telugu script",
+    "check": "undecided",
+    "got": "not found",
+    "want": "unclear"
+   },
+   {
+    "id": "L27",
+    "form": "Telugu in Telugu script",
+    "check": "vague",
+    "got": "not flagged",
+    "want": "unclear"
+   },
+   {
+    "id": "L28",
+    "form": "Telugu typed in English letters",
+    "check": "deadline",
+    "got": "none",
+    "want": "soft"
+   },
+   {
+    "id": "L28",
+    "form": "Telugu typed in English letters",
+    "check": "content",
+    "got": "missing",
+    "want": "stated"
+   },
+   {
+    "id": "L29",
+    "form": "Hindi in Devanagari script",
+    "check": "content",
+    "got": "missing",
+    "want": "stated"
+   },
+   {
+    "id": "L29",
+    "form": "Hindi in Devanagari script",
+    "check": "pages",
+    "got": "missing",
+    "want": "stated"
+   },
+   {
+    "id": "L30",
+    "form": "Hindi typed in English letters",
+    "check": "content",
+    "got": "missing",
+    "want": "stated"
+   },
+   {
+    "id": "L31",
+    "form": "Telugu in Telugu script",
+    "check": "undecided",
+    "got": "not found",
+    "want": "unclear"
+   },
+   {
+    "id": "L31",
+    "form": "Telugu in Telugu script",
+    "check": "vague",
+    "got": "not flagged",
+    "want": "unclear"
+   },
+   {
+    "id": "L32",
+    "form": "Telugu typed in English letters",
+    "check": "deadline",
+    "got": "none",
+    "want": "soft"
+   },
+   {
+    "id": "L32",
+    "form": "Telugu typed in English letters",
+    "check": "undecided",
+    "got": "not found",
+    "want": "unclear"
+   },
+   {
+    "id": "L32",
+    "form": "Telugu typed in English letters",
+    "check": "vague",
+    "got": "not flagged",
+    "want": "unclear"
+   },
+   {
+    "id": "L33",
+    "form": "Hindi in Devanagari script",
+    "check": "content",
+    "got": "missing",
+    "want": "stated"
+   },
+   {
+    "id": "L34",
+    "form": "Hindi typed in English letters",
+    "check": "vague",
+    "got": "not flagged",
+    "want": "unclear"
+   },
+   {
+    "id": "L35",
+    "form": "Telugu in Telugu script",
+    "check": "content",
+    "got": "missing",
+    "want": "stated"
+   },
+   {
+    "id": "L35",
+    "form": "Telugu in Telugu script",
+    "check": "undecided",
+    "got": "not found",
+    "want": "unclear"
+   },
+   {
+    "id": "L36",
+    "form": "Telugu typed in English letters",
+    "check": "deadline",
+    "got": "soft",
+    "want": "exact"
+   }
+  ]
+ }
+}

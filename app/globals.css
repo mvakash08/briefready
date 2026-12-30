@@ -92,7 +92,10 @@ h1:focus { outline: none; box-shadow: none; }
 
 /* Home sections */
 .rules { padding-block: clamp(64px, 10vh, 112px) clamp(48px, 8vh, 88px); }
-.rules > h2, .found h2, .priv > h2 { font-size: var(--t-h2); }
+.acc .scroll + ul, .acc .scroll + .scroll { margin-top: 20px; }
+.after { padding-bottom: clamp(48px, 8vh, 88px); }
+.after > h2 { margin-bottom: 28px; }
+.rules > h2, .after > h2, .found h2, .priv > h2 { font-size: var(--t-h2); }
 .rules > h2 { margin-bottom: 28px; }
 .rule { display: grid; gap: 6px 48px; padding: 22px 0; border-top: 1px solid var(--line); }
 .rule h3 { display: flex; align-items: center; gap: 12px; }
@@ -190,6 +193,39 @@ input[type=checkbox], input[type=radio] { width: 20px; height: 20px; accent-colo
 .tbc { margin: 26px 0 6px; } .tbc-list li { padding: 8px 0; overflow-wrap: anywhere; } .tbc-list b { color: var(--red); margin-right: 6px; }
 dialog { border: 0; border-radius: 18px; padding: 28px; max-width: 440px; width: calc(100vw - 40px); color: var(--ink); background: var(--paper); } dialog::backdrop { background: color-mix(in oklch, var(--ink) 65%, transparent); } dialog h2 { font-size: 1.45rem; } dialog p { margin: 10px 0 20px; }
 @media (min-width: 960px) { .split { grid-template-columns: 1fr 1.25fr; align-items: start; } .source { position: sticky; top: 84px; max-height: calc(100svh - 104px); } }
+
+/* Client link, changes and history */
+.tabs { overflow-x: auto; }
+.tabs button { white-space: nowrap; }
+@media (max-width: 479px) { .tabs button { padding-inline: 9px; font-size: 1rem; } }
+.share { background: var(--paper); border-radius: 18px; padding: 22px clamp(18px, 2.4vw, 30px) 26px; margin-bottom: 30px; }
+.share h2 { font-size: 1.35rem; } .share p { margin-top: 6px; } .share label { display: block; font-weight: 600; margin-top: 14px; } .share label > input { margin-top: 5px; font-weight: 400; }
+.share .row { margin-top: 14px; }
+.q-title { font-size: 1.35rem; margin-bottom: 6px; }
+.ch { border-top: 1px solid var(--line); padding: 18px 0 20px; }
+.ch h3 { font: 700 1.15rem var(--display); display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; } .ch h3 small { font: 400 var(--t-small) var(--font-body), sans-serif; color: var(--quiet); }
+.ba { display: grid; gap: 12px 24px; margin: 12px 0 14px; } .ba dt { font-weight: 600; font-size: var(--t-small); color: var(--quiet); } .ba dd { font-size: 1.12rem; overflow-wrap: anywhere; } .ba q { display: block; font-size: 1rem; color: var(--quiet); quotes: "\201c" "\201d"; }
+.ba .now { border-left: 5px solid var(--gold); padding-left: 14px; } .ba .was { border-left: 5px solid var(--line); padding-left: 14px; }
+@media (min-width: 600px) { .ba:has(.was) { grid-template-columns: 1fr 1fr; } }
+.done-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; border-top: 1px solid var(--line); padding: 8px 0; } .done-list span { flex: 1 1 220px; overflow-wrap: anywhere; }
+.hist { margin-top: 10px; } .hist li { display: grid; grid-template-columns: 9.5em 1fr; gap: 12px; padding: 7px 0; border-top: 1px solid var(--line); } .hist time { color: var(--quiet); }
+.sub { font-size: 1.35rem; margin: 34px 0 8px; }
+.flag { display: inline-block; margin-top: 4px; font-weight: 600; } .ok-by { font-weight: 600; margin-top: 3px; }
+
+/* The page a client opens */
+.cf { max-width: 760px; padding-top: clamp(28px, 5vh, 56px); }
+.cf > p { margin-top: 10px; font-size: 1.12rem; } .cf h2 { font-size: 1.6rem; margin: 40px 0 6px; }
+.cf fieldset { border: 0; border-top: 1px solid var(--line); margin: 0; padding: 16px 0 18px; min-width: 0; } .cf legend { float: left; width: 100%; font-size: 1.18rem; font-weight: 600; overflow-wrap: anywhere; } .cf legend + * { clear: both; }
+.cf legend small { display: block; font-weight: 400; color: var(--quiet); font-size: 1rem; }
+.pick { display: flex; flex-wrap: wrap; gap: 10px; padding-top: 10px; }
+.pick label { display: inline-flex; align-items: center; gap: 9px; min-height: 48px; padding: 6px 18px 6px 14px; border: 1.5px solid color-mix(in oklch, var(--ink) 55%, var(--paper)); border-radius: 8px; background: var(--paper); font-weight: 600; cursor: pointer; }
+.pick label:has(:checked) { background: var(--mint); border-color: var(--ink); } .pick label.no:has(:checked) { background: color-mix(in oklab, var(--gold) 45%, var(--paper)); }
+.cf h2 + .row { margin: 12px 0 18px; }
+#panel-changes .panel-top { margin-bottom: 18px; }
+@media (max-width: 479px) { .hist li { grid-template-columns: 1fr; gap: 0; } }
+.cf .more { display: block; padding-top: 12px; font-weight: 600; } .cf .more textarea, .cf .more input { margin-top: 5px; font-weight: 400; }
+.cf .end { margin-top: 28px; } .cf .sent { background: var(--petrol); color: var(--paper); border-radius: 18px; padding: 26px clamp(18px, 4vw, 34px) 30px; margin-top: 28px; }
+.sent h2 { margin: 0; } .sent p { margin-top: 8px; } .sent .row { margin-top: 18px; } .sent .btn:not(.btn-gold) { border-color: var(--paper); } .sent input { margin-top: 16px; color: var(--ink); }
 
 /* Accuracy */
 .acc { padding-top: clamp(28px, 5vh, 56px); } .acc h2 { font-size: 1.6rem; margin: 44px 0 10px; } .acc p { max-width: 46em; margin-top: 10px; }

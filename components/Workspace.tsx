@@ -2,22 +2,27 @@
 import { unzipSync, strFromU8 } from "fflate";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { buildBrief, checklistText, deliverables, openItems, questionsText, TBC } from "@/lib/brief";
+import { decide, describe, findChanges, undo, type RawChange } from "@/lib/changes";
 import { applyAnswers } from "@/lib/merge";
 import { looksLikeBuilder, maskPrivate, parseRequest } from "@/lib/parse";
 import { buildQuestions, SHORT_LIST } from "@/lib/questions";
+import { answerLinkSchema, applyClientReply, replyCode, unpack, type Share } from "@/lib/share";
 import { SAMPLES } from "@/lib/samples";
-import { MAX_CHARS, PROJECT_TYPES, TOPIC_LABEL, TYPE_LABEL, type Engine, type Message, type Point, type ProjectType, type Question, type ReviewResult, type Role } from "@/lib/types";
+import { MAX_CHARS, PROJECT_TYPES, TOPIC_LABEL, TYPE_LABEL, type Change, type Engine, type HistoryEntry, type Message, type Point, type ProjectType, type Question, type ReviewResult, type Role } from "@/lib/types";
 import { Icon } from "./icons";
+import ChangeList from "./ChangeList";
 import PointList from "./PointList";
+import ShareLink from "./ShareLink";
 import Source from "./Source";
 
 interface Saved {
   raw: string; roles: Record<string, Role>; title: string; messages: Message[]; names: Record<string, string>; points: Point[]; type: ProjectType;
   engine: Engine; notice?: string; done: string[]; dismissed: string[]; sent?: Question[]; draft?: string; changed: string[];
+  changes: Change[]; history: HistoryEntry[]; shares: Share[]; applied: string[]; from: string;
 }
 const KEY = "briefready:v1";
-const EMPTY: Saved = { raw: "", roles: {}, title: "", messages: [], names: {}, points: [], type: "website", engine: "rules", done: [], dismissed: [], changed: [] };
-const TABS = ["points", "questions", "brief"] as const;
+const EMPTY: Saved = { raw: "", roles: {}, title: "", messages: [], names: {}, points: [], type: "website", engine: "rules", done: [], dismissed: [], changed: [], changes: [], history: [], shares: [], applied: [], from: "" };
+const TABS = ["points", "questions", "changes", "brief"] as const;
 type Tab = (typeof TABS)[number];
 
 async function post<T>(url: string, body: unknown): Promise<T> {
@@ -49,10 +54,19 @@ export default function Workspace() {
   useLayoutEffect(() => {
     // Keeps anything typed before the page finished loading.
     const typed = (document.getElementById("raw") as HTMLTextAreaElement | null)?.value;
-    try { const v = localStorage.getItem(KEY); if (v) setS({ ...EMPTY, ...JSON.parse(v) }); else if (typed) patch({ raw: typed }); } catch { /* unreadable or blocked: start empty */ }
+    let start = EMPTY;
+    try { const v = localStorage.getItem(KEY); if (v) setS(start = { ...EMPTY, ...JSON.parse(v) }); else if (typed) patch({ raw: typed }); } catch { /* unreadable or blocked: start empty */ }
+    const code = replyCode(location.hash);
+    if (code) { openReply(code, start); history.replaceState(null, "", location.pathname); }
     delete document.documentElement.dataset.saved;
     setReady(true);
   }, []);
+  useEffect(() => {
+    // A reply link opened while this page is already open changes only the address.
+    const onHash = () => { const code = replyCode(location.hash); if (code) { setError(""); openReply(code, s); history.replaceState(null, "", location.pathname); } };
+    addEventListener("hashchange", onHash);
+    return () => removeEventListener("hashchange", onHash);
+  });
   useEffect(() => {
     if (!ready) return;
     const t = setTimeout(() => { try { if (s.raw || s.points.length) localStorage.setItem(KEY, JSON.stringify(s)); else localStorage.removeItem(KEY); setCanSave(true); } catch { setCanSave(false); } }, 250);
@@ -62,8 +76,8 @@ export default function Workspace() {
 
   const parsed = useMemo(() => parseRequest(s.raw), [s.raw]);
   const roleOf = (n: string, senders = parsed.senders): Role => s.roles[n] ?? (senders.length > 1 && (looksLikeBuilder(n) || (n !== senders[0] && !senders.some(looksLikeBuilder))) ? "builder" : "client");
-  const questions = useMemo(() => buildQuestions(s.points), [s.points]);
-  const generated = useMemo(() => buildBrief(s.points, s.type, s.title), [s.points, s.type, s.title]);
+  const questions = useMemo(() => buildQuestions(s.points.filter((p) => !s.changes.some((c) => c.state === "open" && c.pointId === p.id))), [s.points, s.changes]);
+  const generated = useMemo(() => buildBrief(s.points, s.type, s.title, s.changes), [s.points, s.type, s.title, s.changes]);
   const reviewed = s.messages.length > 0;
   const tooLong = s.raw.length > MAX_CHARS;
   const noClient = parsed.senders.length > 0 && !parsed.senders.some((n) => roleOf(n) === "client");
@@ -79,7 +93,7 @@ export default function Workspace() {
       const names: Record<string, string> = {};
       const messages = parsed.lines.map((l, i): Message => { const id = `m${i + 1}`; names[id] = l.sender; return { id, role: roleOf(l.sender), text: mask ? maskPrivate(l.text).text : l.text, round: 0 }; });
       const r = await post<ReviewResult>("/api/review", { messages });
-      setS((o) => ({ ...EMPTY, raw: o.raw, roles: o.roles, title: o.title, messages, names, points: r.points, type: r.projectType, engine: r.engine, notice: r.notice }));
+      setS((o) => ({ ...EMPTY, raw: o.raw, roles: o.roles, title: o.title, from: o.from, history: [{ at: new Date().toISOString(), text: `First review: ${r.points.filter((p) => p.status === "confirmed").length} confirmed, ${r.points.filter((p) => p.status !== "confirmed").length} to be confirmed.` }], messages, names, points: r.points, type: r.projectType, engine: r.engine, notice: r.notice }));
       setTab("points"); setPicked(undefined); setReply("");
       setSaid(`Review ready. ${r.points.filter((p) => p.status === "confirmed").length} confirmed, ${r.points.filter((p) => p.status !== "confirmed").length} to be confirmed.`);
       focusNext.current = true;
@@ -90,6 +104,8 @@ export default function Workspace() {
     e.preventDefault();
     const asked = (s.sent ?? questions).slice(0, 60);
     if (!reply.trim()) return setError("Paste the client's reply first.");
+    const code = replyCode(reply);
+    if (code) { setError(""); if (openReply(code, s)) setReply(""); return; }
     if (reply.length > MAX_CHARS) return setError("This reply is too long. Paste only the answers.");
     setBusy("reply"); setError("");
     try {
@@ -98,14 +114,47 @@ export default function Workspace() {
       const names = { ...s.names };
       const added = p.lines.map((l, i): Message => { const id = `r${round}-${i + 1}`; names[id] = p.kind === "text" ? "Client" : l.sender; return { id, role: p.kind === "text" ? "client" : roleOf(l.sender, p.senders), text: mask ? maskPrivate(l.text).text : l.text, round }; });
       const open = asked.map((q) => ({ id: q.id, question: q.text, topic: s.points.find((x) => q.pointIds.includes(x.id))?.topic ?? "goal" as const }));
-      const r = await post<{ answers: Parameters<typeof applyAnswers>[3] }>("/api/reply", { messages: added, projectType: s.type, open });
+      const r = await post<{ answers: Parameters<typeof applyAnswers>[3]; changes: RawChange[] }>("/api/reply", { messages: added, projectType: s.type, open, points: s.points.filter((x) => x.status === "confirmed").map(({ id, topic, text }) => ({ id, topic, text })) });
+      const at = new Date().toISOString();
       const out = applyAnswers(s.points, open, Object.fromEntries(asked.map((q) => [q.id, q.pointIds])), r.answers, added, s.type);
-      const points = out.points.filter((x) => !(x.status === "missing" && s.dismissed.includes(x.topic)));
-      const settled = out.changed.filter((id) => points.find((x) => x.id === id)?.status === "confirmed").length;
-      patch({ messages: [...s.messages, ...added], names, points, changed: out.changed });
-      setReply(""); setTab("points");
-      setSaid(out.changed.length ? `${settled} ${settled === 1 ? "point" : "points"} confirmed by the reply. ${out.changed.length - settled} still unclear.` : "The reply was added, but it did not answer an open question.");
+      const answeredBy = out.points.filter((x) => out.changed.includes(x.id) && x.quote).map((x) => x.quote!);
+      const { changes, fills } = findChanges(r.changes ?? [], out.points, added, answeredBy, round, at);
+      const points = [...out.points.filter((x) => !(x.status === "missing" && (s.dismissed.includes(x.topic) || fills.some((f) => f.topic === x.topic)))), ...fills];
+      const changed = [...out.changed, ...fills.map((f) => f.id)];
+      const settled = changed.filter((id) => points.find((x) => x.id === id)?.status === "confirmed").length;
+      const summary = [changed.length ? `${settled} ${settled === 1 ? "point" : "points"} confirmed by the reply. ${changed.length - settled} still unclear.` : "", changes.length ? `${changes.length} ${changes.length === 1 ? "change needs" : "changes need"} your decision.` : ""].filter(Boolean).join(" ") || "The reply was added. It did not answer an open question or change the brief.";
+      patch({ messages: [...s.messages, ...added], names, points, changed, changes: [...s.changes, ...changes], history: [...s.history, { at, text: `Reply ${round}: ${summary}` }] });
+      setReply(""); setTab(changes.length ? "changes" : "points");
+      setSaid(summary);
     } catch (x) { setError((x as Error).message); } finally { setBusy(""); }
+  }
+
+  /** Opens a client's reply link. Works from the state it is given, because it can run before the first render. */
+  function openReply(code: string, from: Saved): boolean {
+    const r = unpack(code, answerLinkSchema);
+    if (!r) { setError("This reply link is not complete. Ask your client to send it again."); return false; }
+    const share = from.shares.find((x) => x.id === r.id);
+    if (!share) { setError("This reply belongs to a brief that is not saved in this browser. Open it in the browser where you made the brief."); return false; }
+    if (from.applied.includes(r.rid)) { setSaid("This reply is already in your brief."); return true; }
+    const round = Math.max(0, ...from.messages.map((m) => m.round)) + 1;
+    const out = applyClientReply(from.points, share, r, from.type, round);
+    const names = { ...from.names, ...Object.fromEntries(out.messages.map((m) => [m.id, r.name || "Client"])) };
+    const text = [`${r.name || "The client"} accepted ${out.accepted} of ${share.points.length} points and answered ${out.answered} of ${share.questions.length} questions.`,
+      out.rejected ? `${out.rejected} ${out.rejected === 1 ? "point was" : "points were"} not right.` : "", out.outdated ? `${out.outdated} ${out.outdated === 1 ? "answer was" : "answers were"} about older wording and not used.` : ""].filter(Boolean).join(" ");
+    setS({ ...from, names, messages: [...from.messages, ...out.messages], points: out.points.filter((x) => !(x.status === "missing" && from.dismissed.includes(x.topic))), changed: out.changed,
+      changes: [...from.changes, ...out.changes], applied: [...from.applied, r.rid], history: [...from.history, { at: r.at, text }] });
+    setTab(out.changes.length ? "changes" : "points"); setSaid(text);
+    return true;
+  }
+
+  function settle(c: Change, accept: boolean) {
+    const at = new Date().toISOString();
+    setS((o) => ({ ...o, points: decide(o.points, c, accept), changes: o.changes.map((x) => (x.id === c.id ? { ...x, state: accept ? "accepted" : "refused", decidedAt: at } : x)), history: [...o.history, { at, text: `You ${accept ? "accepted" : "refused"}: ${describe(c)}` }] }));
+    setSaid(accept ? "The brief was updated." : "The brief stays as it was.");
+  }
+  function takeBack(c: Change) {
+    setS((o) => ({ ...o, points: undo(o.points, c), changes: o.changes.map((x) => (x.id === c.id ? { ...x, state: "open", decidedAt: undefined } : x)), history: [...o.history, { at: new Date().toISOString(), text: `You took back a decision: ${describe(c)}` }] }));
+    setSaid("The decision was taken back.");
   }
 
   async function openFile(file?: File) {
@@ -184,17 +233,18 @@ export default function Workspace() {
     </form>
   );
 
+  const undecided = s.changes.filter((c) => c.state === "open");
   const open = openItems(s.points), ready4 = deliverables(s.points);
   return (
     <div className="work">
       <div className="work-head">
         <div>
-          <h1 tabIndex={-1} ref={results}>{open.length ? `Draft brief, ${open.length} to confirm` : "Every point is confirmed"}</h1>
+          <h1 tabIndex={-1} ref={results}>{open.length ? `Draft brief, ${open.length} to confirm` : undecided.length ? "Draft brief" : "Every point is confirmed"}{undecided.length > 0 && `, ${undecided.length} ${undecided.length === 1 ? "change" : "changes"} to decide`}</h1>
           <p>{s.engine === "rules" ? "Read by the built-in rules." : `Read by ${s.engine === "claude" ? "Claude" : "Gemini"}, then checked by rules.`} Check each point yourself. {canSave ? "Saved in this browser only." : "This browser blocked saving, so copy your brief before you leave."}</p>
           {s.notice && <p className="notice">{s.notice}</p>}
         </div>
         <div className="row">
-          <button className="btn small" onClick={() => patch({ messages: [], points: [] })}>Edit request</button>
+          <button className="btn small" onClick={() => { if (!(s.messages.some((m) => m.round > 0) || s.applied.length) || confirm("Reviewing the request again removes the replies, changes and history. Continue?")) patch({ messages: [], points: [] }); }}>Edit request</button>
           <button className="btn small" onClick={() => clearBox.current?.showModal()}>Clear</button>
         </div>
       </div>
@@ -203,30 +253,35 @@ export default function Workspace() {
         <Source messages={s.messages} names={s.names} points={s.points} picked={picked} onPick={(id) => pick(id, "source")} />
         <div className="desk">
           <div role="tablist" aria-label="Review" className="tabs" onKeyDown={tabKey}>
-            {TABS.map((t) => <button key={t} role="tab" id={`tab-${t}`} aria-selected={tab === t} aria-controls={`panel-${t}`} tabIndex={tab === t ? 0 : -1} onClick={() => setTab(t)}>{t === "points" ? "Points" : t === "questions" ? `Questions (${questions.length})` : "Brief"}</button>)}
+            {TABS.map((t) => <button key={t} role="tab" id={`tab-${t}`} aria-selected={tab === t} aria-controls={`panel-${t}`} tabIndex={tab === t ? 0 : -1} onClick={() => setTab(t)}>{t === "points" ? "Points" : t === "questions" ? `Questions (${questions.length})` : t === "changes" ? (undecided.length ? `Changes (${undecided.length})` : "Changes") : "Brief"}</button>)}
           </div>
 
           <div role="tabpanel" id="panel-points" aria-labelledby="tab-points" hidden={tab !== "points"}>
-            <PointList points={s.points} changed={s.changed} picked={picked} names={s.names} onPick={(id) => pick(id, "list")}
+            <PointList points={s.points} changed={s.changed} picked={picked} names={s.names} contested={new Set(undecided.flatMap((c) => c.pointId ?? []))} onShowChanges={() => setTab("changes")} onPick={(id) => pick(id, "list")}
               onChange={(points) => patch({ points })} onDismiss={(p) => patch({ points: s.points.filter((x) => x.id !== p.id), dismissed: p.status === "missing" ? [...s.dismissed, p.topic] : s.dismissed })} />
           </div>
 
           <div role="tabpanel" id="panel-questions" aria-labelledby="tab-questions" hidden={tab !== "questions"}>
+            <ShareLink points={s.points} questions={questions} title={s.title} from={s.from} onFrom={(from) => patch({ from })} onShare={(x) => setS((o) => ({ ...o, shares: [...o.shares.slice(-9), x], history: [...o.history, { at: x.at, text: `You made a client link with ${x.points.length} points and ${x.questions.length} questions.` }] }))} onCopy={copy} />
             {questions.length ? <>
-              <div className="panel-top"><p>Most important first. Copy them, send them yourself, then paste the answer below.</p>
+              <h2 className="q-title">Or send the questions as a message</h2>
+              <div className="panel-top"><p>Most important first. Send them yourself, then paste the answer below.</p>
                 <button className="btn btn-main small" onClick={() => { const list = questions.slice(0, SHORT_LIST); patch({ sent: list }); copy(questionsText(list), "Questions"); }}><Icon name="copy" />Copy {questions.length > SHORT_LIST ? `first ${SHORT_LIST}` : "questions"}</button></div>
               <ol className="qs">{questions.map((q, i) => <li key={q.id} className={i >= SHORT_LIST ? "later" : ""}><span>{q.text}</span><small>{q.priority === 1 ? "Needed before a quote" : q.priority === 2 ? "Affects cost or scope" : "Can wait"}</small></li>)}</ol>
               {questions.length > SHORT_LIST && <button className="btn small" onClick={() => { patch({ sent: questions }); copy(questionsText(questions), "All questions"); }}><Icon name="copy" />Copy all {questions.length}</button>}
             </> : <p className="empty">Nothing is open. The brief is ready to share.</p>}
-            {questions.length > 0 && (
-              <form className="reply" onSubmit={addReply}>
-                <h2>Add the client&rsquo;s reply</h2>
-                <label htmlFor="reply">Reply, in any form. Numbered answers work best.</label>
-                <textarea id="reply" rows={5} value={reply} onChange={(e) => setReply(e.target.value)} placeholder={"1. 15 January\n2. My brother will send the photos"} />
-                <button className="btn btn-main" disabled={!!busy}>{busy === "reply" ? "Matching answers\u2026" : "Update the brief"}</button>
-              </form>
-            )}
           </div>
+
+          <div role="tabpanel" id="panel-changes" aria-labelledby="tab-changes" hidden={tab !== "changes"}>
+            <ChangeList changes={s.changes} history={s.history} onDecide={settle} onUndo={takeBack} onCopy={copy} />
+          </div>
+
+          <form className="reply" onSubmit={addReply} hidden={tab !== "questions" && tab !== "changes"}>
+            <h2>Add a reply or a later message</h2>
+            <label htmlFor="reply">Reply, in any form, or the link your client sent back.</label>
+            <textarea id="reply" rows={5} value={reply} onChange={(e) => setReply(e.target.value)} placeholder={"1. 15 January\n2. My brother will send the photos\nAlso, can we add a blog?"} />
+            <button className="btn btn-main" disabled={!!busy}>{busy === "reply" ? "Comparing with the brief\u2026" : "Update the brief"}</button>
+          </form>
 
           <div role="tabpanel" id="panel-brief" aria-labelledby="tab-brief" hidden={tab !== "brief"}>
             <div className="fields">

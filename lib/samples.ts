@@ -18,5 +18,11 @@ We do not need online payments. Please finish by 30 January 2027. Dr. Thomas wil
 
 Regards,
 Meera` },
+  { id: "hinglish", name: "Hinglish", text: `Ravi: Bhaiya coaching centre ke liye website chahiye. 5 pages, accha sa design
+Me: Online payment bhi add karun?
+Ravi: Shayad baad mein. Photos main bhej dunga
+Ravi: Diwali se pehle chahiye. Budget 25 hazaar hai` },
+  { id: "telugu", name: "తెలుగు", text: `మా టిఫిన్ సెంటర్ కోసం వెబ్‌సైట్ కావాలి. మెనూ, గ్యాలరీ, కాంటాక్ట్ పేజీలు ఉండాలి. సింపుల్‌గా ఉండాలి.
+ఫోటోలు మేము పంపిస్తాము. 15 ఫిబ్రవరి లోపు కావాలి. ఆన్‌లైన్ ఆర్డర్లు తర్వాత చూద్దాం.` },
   { id: "short", name: "One line", text: "Build a modern website quickly" },
 ];

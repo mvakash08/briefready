@@ -17,12 +17,16 @@ export function applyAnswers(points: Point[], open: OpenItem[], pointIds: Record
     const old = next.find((p) => p.id === ids[0]);
     if (!old || old.status === "confirmed") continue;
     const id = `${old.id}-r${reply[0].round}`;
-    let { point } = judge({ topic: old.topic, text: a.text, quote: a.quote, messageId: reply[0].id, status: a.settled ? "confirmed" : "unclear", reason: "", agreementQuote: "" }, reply, id);
-    if (!point.quote) continue;
+    let { point } = judge({ topic: old.topic, text: a.text, quote: a.quote, messageId: a.messageId ?? reply[0].id, status: a.settled ? "confirmed" : "unclear", reason: "", agreementQuote: "" }, reply, id);
+    if (!point.quote || point.kind === "shortened") continue;
     // "Yes" and "no" only mean something next to the suggestion they answer. Anything else stays in the client's words.
     if (old.kind === "suggestion" && point.status === "confirmed") {
       if (declines(point.quote.text)) point = { ...point, topic: "constraint", text: `Not included: ${old.text}` };
-      else if (agrees(point.quote.text)) point = { ...point, text: old.text };
+      else if (agrees(point.quote.text)) {
+        // "Yes, but only UPI" keeps the condition.
+        const extra = point.quote.text.match(/[,.;:]\s*(\S.{3,})$|\s(but\s.+|only\s.+)$/is);
+        point = { ...point, text: extra ? `${old.text}: ${(extra[1] ?? extra[2]).trim()}` : old.text };
+      }
     } else if (isBareAnswer(point.quote.text)) {
       point = { ...point, status: "unclear", kind: "check", text: old.text, reason: `The client answered \u201c${point.quote.text}\u201d, which does not settle this.` };
     }

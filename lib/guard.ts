@@ -6,7 +6,8 @@ const messages = z.array(messageSchema).min(1).max(400).refine((m) => m.reduce((
 export const reviewBody = z.object({ messages });
 export const replyBody = z.object({
   messages, projectType: z.enum(PROJECT_TYPES),
-  open: z.array(z.object({ id: z.string().max(80), topic: z.enum(TOPICS), question: z.string().max(600) })).min(1).max(60),
+  open: z.array(z.object({ id: z.string().max(80), topic: z.enum(TOPICS), question: z.string().max(600) })).max(60),
+  points: z.array(z.object({ id: z.string().max(80), topic: z.enum(TOPICS), text: z.string().max(MAX_CHARS) })).max(120).default([]),
 });
 
 const hits = new Map<string, number[]>();
@@ -27,6 +28,6 @@ export async function guard<T>(req: Request, schema: z.ZodType<T>): Promise<{ da
   if (origin && new URL(origin).host !== req.headers.get("host")) return fail(403, "This request came from another site.");
   if (!allowed(req.headers.get("x-forwarded-for")?.split(",")[0].trim() || "local")) return fail(429, "Too many reviews in a short time. Wait a minute, then try again.");
   const raw = await req.text();
-  if (raw.length > MAX_CHARS * 6) return fail(413, "This request is too long. Paste only the messages about this project.");
+  if (raw.length > MAX_CHARS * 8) return fail(413, "This request is too long. Paste only the messages about this project.");
   try { return { data: schema.parse(JSON.parse(raw)) }; } catch { return fail(400, "The request could not be read. Check the text and try again."); }
 }

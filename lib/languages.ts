@@ -10,7 +10,7 @@ export const STYLE = [
   "(?:bahut |thoda |ekdum )?acch?h?[aie] (?:sa|si|se|wala|wali|design|website|site|look)", "(?:dikhne|dekhne) (?:mein|me) acch?h?[aie]", "acch?h?[aie] dikhn[aie]", "badh?iya", "sundar", "zabardast", "shaa?nda?ar", "saaf[- ]suthr[aie]", "mast (?:sa|si|design|look|website)", "aakarshak",
   "manchi(?:ga+)?(?: (?:design|look|website|site))", "manchigaa?", "baa?ga+ (?:undali|kanipinchali|kanapadali)", "baa?gundali", "andam(?:ga+|aina)", "(?:super|neat|simple|modern) ?ga+",
   "आकर्षक", "सुंदर", "सुन्दर", "बढ़िया", "बढ़िया", "शानदार", "आधुनिक", "सरल", "मॉडर्न", "सिंपल", "सिम्पल", "प्रोफेशनल", "प्रोफ़ेशनल", "साफ[- ]सुथर[ाीे]", "अच्छ[ाीे] (?:सा|सी|से|वाला|वाली|डिज़ाइन|डिजाइन|लुक|वेबसाइट)", "अच्छ[ाीे] दिख[नेा]+",
-  stem("మోడ్రన్|మోడర్న్|మోడరన్|సింపుల్|సింపల్|ఆకర్షణీయ|ప్రొఫెషనల్|ఆధునిక|అందమైన|అందంగా|బాగుండాలి"), "మంచిగా", "మంచి (?:డిజైన్|లుక్|వెబ్‌?సైట్)", "బాగా (?:ఉండాలి|కనిపించాలి)",
+  stem("క్లీన్|కలర్\u200c?ఫుల్|మోడ్రన్|మోడర్న్|మోడరన్|సింపుల్|సింపల్|ఆకర్షణీయ|ప్రొఫెషనల్|ఆధునిక|అందమైన|అందంగా|బాగుండాలి"), "మంచిగా", "మంచి (?:డిజైన్|లుక్|వెబ్‌?సైట్)", "బాగా (?:ఉండాలి|కనిపించాలి)",
 ].join("|");
 
 export const TIME = [
@@ -43,7 +43,7 @@ const HI_NUM = "ek|do|teen|cha+r|pa+nch|che+h?|sa+t|aa?th|nau|das|pandrah|bees|p
 const NATIVE_NUM = "एक|दो|तीन|चार|पांच|पाँच|छह|सात|आठ|दस|पंद्रह|बीस|ఒక|రెండు|మూడు|నాలుగు|ఐదు|ఆరు|పది|పదిహేను|ఇరవై";
 const MONTH = "जनवरी|फरवरी|फ़रवरी|मार्च|अप्रैल|मई|जून|जुलाई|अगस्त|सितंबर|सितम्बर|अक्टूबर|नवंबर|नवम्बर|दिसंबर|दिसम्बर|" + stem("జనవరి|ఫిబ్రవరి|మార్చి|ఏప్రిల్|మే|జూన్|జూలై|జులై|ఆగస్టు|ఆగస్ట్|సెప్టెంబర్|అక్టోబర్|నవంబర్|డిసెంబర్");
 export const EXACT_TIME = [
-  `\\p{Nd}{1,2}\\s*(?:${MONTH})`, `(?:${MONTH})\\s*\\p{Nd}{1,2}`, "\\p{Nd}{1,2}\\s*(?:ta+r(?:ee|i)kh?|tareeq|tedee|th?edhi|तारीख|తారీఖు|తేదీ)[\\p{L}\\p{M}]*",
+  `\\p{Nd}{1,2}\\s*(?:${MONTH})`, `(?:${MONTH})\\s*\\p{Nd}{1,2}`, "\\p{Nd}{1,2}(?:th|st|nd|rd|వ|వీ|वीं|वी)?\\s*(?:ta+r(?:ee|i)kh?|tareeq|tedee|th?edhi|तारीख|తారీఖు|తేదీ)[\\p{L}\\p{M}]*",
   `(?:\\p{Nd}+|${HI_NUM}|${TE_NUM}|${NATIVE_NUM})\\s*(?:haf[tf]+[aeo]\\w*|hafth?e|mahin[aeo]\\w*|va+ra+l\\w*|va+ram\\w*|nelal\\w*|nela(?:lo|lopu)?|हफ्त[\\u0900-\\u097F]*|हफ़्त[\\u0900-\\u097F]*|सप्ताह|महीन[\\u0900-\\u097F]*|వార[\\u0C00-\\u0C7F]*|నెల[\\u0C00-\\u0C7F]*)`,
   `(?:\\p{Nd}+|(?!ek\\b|oka\\b)(?:${HI_NUM}|${TE_NUM})|(?!एक|ఒక)(?:${NATIVE_NUM}))\\s*(?:din(?:on?)?|roju\\w*|दिन[\\u0900-\\u097F]*|రోజు[\\u0C00-\\u0C7F]*)`,
 ].join("|");

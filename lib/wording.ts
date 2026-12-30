@@ -23,7 +23,7 @@ export const isHedged = (t: string) => HEDGED.test(t);
 
 const MONTH = "jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?";
 const NUM = "\\d+|one|two|three|four|five|six|seven|eight|ten|twelve";
-const EXACT = new RegExp(`\\b(?:\\d{1,2}(?:st|nd|rd|th)?\\s+(?:of\\s+)?(?:${MONTH})|(?:${MONTH})\\s+\\d{1,2}|\\d{1,2}[/.-]\\d{1,2}[/.-]\\d{2,4}|\\d{4}-\\d{2}-\\d{2}|(?:${NUM})\\s*(?:-|to)?\\s*(?:\\d+\\s*)?(?:working\\s+|business\\s+)?(?:day|week|month)s?)\\b`, "i");
+const EXACT = new RegExp(`\\b(?:\\d{1,2}(?:st|nd|rd|th)?\\s+(?:of\\s+)?(?:${MONTH})|(?:${MONTH})\\s+\\d{1,2}(?:st|nd|rd|th)?|\\d{1,2}[/.-]\\d{1,2}[/.-]\\d{2,4}|\\d{4}-\\d{2}-\\d{2}|(?:${NUM})\\s*(?:-|to)?\\s*(?:\\d+\\s*)?(?:working\\s+|business\\s+)?(?:day|week|month)s?)\\b`, "i");
 /** A date or a counted period. "Before the festival" is not one. */
 const EXACT_MORE = wrap(more.EXACT_TIME, "iu");
 export const hasExactTime = (t: string) => EXACT.test(t) || EXACT_MORE.test(t);

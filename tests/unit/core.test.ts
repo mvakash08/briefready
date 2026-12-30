@@ -96,12 +96,12 @@ describe("fixes from live runs", () => {
   it("tries a busy model again, but not a rejected key", async () => {
     vi.stubEnv("ANTHROPIC_API_KEY", ""); vi.stubEnv("GEMINI_API_KEY", "test"); vi.stubEnv("BRIEFREADY_ENGINE", "");
     vi.useFakeTimers(); vi.spyOn(console, "error").mockImplementation(() => {});
-    const ok = Response.json({ candidates: [{ finishReason: "STOP", content: { parts: [{ text: '{"answers":[]}' }] } }] });
+    const ok = Response.json({ candidates: [{ finishReason: "STOP", content: { parts: [{ text: '{"answers":[],"changes":[]}' }] } }] });
     const busy = vi.fn().mockResolvedValueOnce(new Response("", { status: 429 })).mockResolvedValueOnce(new Response("", { status: 503 })).mockResolvedValueOnce(ok);
     vi.stubGlobal("fetch", busy);
     const answer = askModel("s", {}, answerSchema);
     await vi.runAllTimersAsync();
-    expect(await answer).toEqual({ answers: [] });
+    expect(await answer).toEqual({ answers: [], changes: [] });
     const denied = vi.fn().mockResolvedValue(new Response("", { status: 403 }));
     vi.stubGlobal("fetch", denied);
     expect(await askModel("s", {}, answerSchema)).toBeUndefined();

@@ -67,5 +67,8 @@ function score(read: (x: Item) => { projectType: ProjectType; points: RawPoint[]
   return { requests, checks, forms, mistakes };
 }
 const out = { date: new Date().toISOString().slice(0, 10), writer, model: process.env.GEMINI_MODEL || "gemini-3.5-flash-lite", total: items.length, reviewed: score((x) => answers[x.id]), rules: score((x) => readByRules(msg(x.text))) };
-writeFileSync(join(dir, process.argv.includes("--first") ? "language-first-run.json" : "language-results.json"), JSON.stringify(out, null, 1) + "\n");
+// Only the first run is unseen, so only that one is kept and published.
+const firstRun = join(dir, "language-first-run.json");
+if (!existsSync(firstRun)) writeFileSync(firstRun, JSON.stringify(out, null, 1) + "\n");
+else console.log("The published first run is kept. These numbers are for checking only:");
 for (const k of ["reviewed", "rules"] as const) console.log(k, out[k].requests, "requests", CHECKS.map((c) => `${c} ${out[k].checks[c].correct}/${out[k].checks[c].total}`).join(", "), "|", Object.entries(out[k].forms).map(([f, v]) => `${f} ${v.correct}/${v.total}`).join(", "));

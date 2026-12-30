@@ -1,9 +1,10 @@
 "use client";
 import { useState } from "react";
+import { day } from "@/lib/changes";
 import { TOPICS, TOPIC_LABEL, type Point, type Status, type Topic } from "@/lib/types";
 import { Icon, StateIcon, STATUS_LABEL } from "./icons";
 
-interface Props { points: Point[]; changed: string[]; picked?: string; names: Record<string, string>; onPick: (id: string) => void; onChange: (p: Point[]) => void; onDismiss: (p: Point) => void }
+interface Props { points: Point[]; changed: string[]; picked?: string; names: Record<string, string>; onPick: (id: string) => void; onChange: (p: Point[]) => void; onDismiss: (p: Point) => void; contested: Set<string>; onShowChanges: () => void }
 const ORDER: Status[] = ["confirmed", "unclear", "missing"];
 
 function Fill({ point, onSave }: { point: Point; onSave: (text: string) => void }) {
@@ -16,10 +17,10 @@ function Fill({ point, onSave }: { point: Point; onSave: (text: string) => void 
   );
 }
 
-export default function PointList({ points, changed, picked, names, onPick, onChange, onDismiss }: Props) {
+export default function PointList({ points, changed, picked, names, onPick, onChange, onDismiss, contested, onShowChanges }: Props) {
   const [text, setText] = useState("");
   const [topic, setTopic] = useState<Topic>("features");
-  const edit = (id: string, p: Partial<Point>) => onChange(points.map((x) => (x.id === id ? { ...x, ...p, byUser: true } : x)));
+  const edit = (id: string, p: Partial<Point>) => onChange(points.map((x) => (x.id === id ? { ...x, ...p, byUser: true, accepted: undefined } : x)));
 
   return (
     <>
@@ -41,6 +42,8 @@ export default function PointList({ points, changed, picked, names, onPick, onCh
                     : <textarea className="pt-text" rows={1} value={p.text} aria-label={`${TOPIC_LABEL[p.topic]}, ${STATUS_LABEL[status]}`} onChange={(e) => edit(p.id, { text: e.target.value })} />}
                   {p.quote && <button className="quote" onClick={() => onPick(p.id)}>&ldquo;{p.quote.text}&rdquo; <span>{names[p.quote.messageId] ?? "Client"}</span></button>}
                   {p.agreement && <p className="agree">{p.status === "confirmed" ? "Client agreed" : "Client answered"}: &ldquo;{p.agreement.text}&rdquo;</p>}
+                  {p.accepted && <p className="ok-by">Accepted by the client on {day(p.accepted)}</p>}
+                  {contested.has(p.id) && <button className="link flag" onClick={onShowChanges}>A later message says something else. See changes</button>}
                   {p.reason && <p className="why">{p.reason}</p>}
                   {p.byUser && <p className="why">{p.quote ? "Changed by you." : "Added by you. The client has not written this."}</p>}
                 </li>

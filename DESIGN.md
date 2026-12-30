@@ -51,6 +51,8 @@ The page ground, lines and quiet text are mixes of ink and paper, not extra hues
 - **Reduced motion or no JavaScript:** the finished state, with no movement.
 - **Why no WebGL:** the product is about words. Text keeps the page light, selectable and readable by screen readers.
 
+The page a client opens has no navigation and one column, because the client has one job there.
+
 Everything else stays still, apart from short colour changes on hover and focus.
 
 ## Budgets
