@@ -13,7 +13,7 @@ import { declines, isBareAnswer } from "./wording";
 const text = (max: number) => z.string().max(max);
 export const inviteSchema = z.object({
   v: z.literal(1), id: text(40).min(8), title: text(120), from: text(80),
-  points: z.array(z.object({ id: text(80), topic: z.enum(TOPICS), text: text(2000), quote: text(2000).optional() })).max(120),
+  points: z.array(z.object({ id: text(80), topic: z.enum(TOPICS), text: text(2000), quote: text(2000).optional(), /** The quote is the builder's, not the client's */ asked: z.literal(true).optional(), agreed: text(2000).optional() })).max(120),
   questions: z.array(z.object({ id: text(100), text: text(600), yesNo: z.boolean().optional() })).max(60),
 });
 export type Invite = z.infer<typeof inviteSchema>;
@@ -42,14 +42,16 @@ export function unpack<T>(code: string, schema: z.ZodType<T>): T | undefined {
 /** Finds a client's reply link inside pasted text. */
 export const replyCode = (t: string) => t.match(/#a=([\w-]{20,})/)?.[1];
 
-export function makeInvite(points: Point[], questions: Question[], title: string, from: string, id: string, at: string): { invite: Invite; share: Share } {
+export function makeInvite(points: Point[], questions: Question[], title: string, from: string, id: string, at: string, messages: Message[] = []): { invite: Invite; share: Share } {
   const sure = points.filter((p) => p.status === "confirmed");
   const first = (p: Point) => sure.find((x) => x.text.toLowerCase() === p.text.toLowerCase())!;
+  const builder = new Set(messages.filter((m) => m.role === "builder").map((m) => m.id));
+  const theirs = (p: Point) => !p.agreement && !builder.has(p.quote!.messageId);
   const suggestion = new Set(points.filter((p) => p.kind === "suggestion" && p.status === "unclear").map((p) => p.id));
   return {
     invite: {
       v: 1, id, title: title.trim(), from: from.trim(),
-      points: sure.filter((p) => first(p).id === p.id).map((p) => ({ id: p.id, topic: p.topic, text: p.text, ...(p.quote && p.quote.text !== p.text ? { quote: p.quote.text } : {}) })),
+      points: sure.filter((p) => first(p).id === p.id).map((p) => ({ id: p.id, topic: p.topic, text: p.text, ...(p.quote && (p.quote.text !== p.text || !theirs(p)) ? { quote: p.quote.text, ...(theirs(p) ? {} : { asked: true as const }), ...(p.agreement ? { agreed: p.agreement.text } : {}) } : {}) })),
       questions: questions.map((q) => ({ id: q.id, text: q.text, ...(q.pointIds.length === 1 && suggestion.has(q.pointIds[0]) ? { yesNo: true } : {}) })),
     },
     share: { id, at, points: sure.map((p) => ({ id: p.id, text: p.text, ...(first(p).id !== p.id ? { sameAs: first(p).id } : {}) })), questions: questions.map(({ id, text, pointIds }) => ({ id, text, pointIds })) },

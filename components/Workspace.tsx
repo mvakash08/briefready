@@ -262,7 +262,7 @@ export default function Workspace() {
           </div>
 
           <div role="tabpanel" id="panel-questions" aria-labelledby="tab-questions" hidden={tab !== "questions"}>
-            <ShareLink points={s.points} questions={questions} title={s.title} from={s.from} onFrom={(from) => patch({ from })} onShare={(x) => setS((o) => ({ ...o, shares: [...o.shares.slice(-9), x], history: [...o.history, { at: x.at, text: `You made a client link with ${x.points.length} points and ${x.questions.length} questions.` }] }))} onCopy={copy} />
+            <ShareLink messages={s.messages} points={s.points} questions={questions} title={s.title} from={s.from} onFrom={(from) => patch({ from })} onShare={(x) => setS((o) => ({ ...o, shares: [...o.shares.slice(-9), x], history: [...o.history, { at: x.at, text: `You made a client link with ${x.points.length} points and ${x.questions.length} questions.` }] }))} onCopy={copy} />
             {questions.length ? <>
               <h2 className="q-title">Or send the questions as a message</h2>
               <div className="panel-top"><p>Most important first. Send them yourself, then paste the answer below.</p>

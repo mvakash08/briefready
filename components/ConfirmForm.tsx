@@ -54,7 +54,7 @@ export default function ConfirmForm() {
         {invite.points.length > 1 && <div className="row"><button type="button" className="btn small" onClick={() => set({ ok: { ...d.ok, ...Object.fromEntries(invite.points.filter((p) => !d.ok[p.id]).map((p) => [p.id, "yes" as const])) } })}>Mark the rest as right</button></div>}
         {invite.points.map((p) => (
           <fieldset key={p.id}>
-            <legend><small>{TOPIC_LABEL[p.topic]}</small>{p.text}{p.quote && <small>You wrote: &ldquo;{p.quote}&rdquo;</small>}</legend>
+            <legend><small>{TOPIC_LABEL[p.topic]}</small>{p.text}{p.quote && <small>{p.asked ? "We wrote" : "You wrote"}: &ldquo;{p.quote}&rdquo;</small>}{p.agreed && <small>You answered: &ldquo;{p.agreed}&rdquo;</small>}</legend>
             <div className="pick">{(["yes", "no"] as const).map((v) => <label key={v} className={v}><input type="radio" name={`p-${p.id}`} checked={d.ok[p.id] === v} onChange={() => set({ ok: { ...d.ok, [p.id]: v } })} />{v === "yes" ? "Right" : "Not right"}</label>)}</div>
             {d.ok[p.id] === "no" && <label className="more">What should it be?<textarea rows={2} maxLength={1000} value={d.fix[p.id] ?? ""} onChange={(e) => set({ fix: { ...d.fix, [p.id]: e.target.value } })} /></label>}
           </fieldset>))}

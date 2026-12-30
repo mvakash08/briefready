@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { buildBrief } from "@/lib/brief";
 import { buildQuestions } from "@/lib/questions";
 import { answerLinkSchema, applyClientReply, inviteSchema, makeInvite, pack, replyCode, unpack, type ClientReply } from "@/lib/share";
-import type { Point } from "@/lib/types";
+import type { Message, Point } from "@/lib/types";
 
 const AT = "2027-01-02T10:00:00.000Z", ID = "abcdefgh12345678";
 const q = (text: string) => ({ messageId: "m1", start: 0, end: text.length, text });
@@ -56,6 +56,14 @@ describe("client link", () => {
   it("ignores a verdict about wording that has changed since", () => {
     const edited = POINTS.map((p) => (p.id === "p2" ? { ...p, text: "6 pages" } : p));
     expect(apply({ points: { p2: true } }, edited)).toMatchObject({ accepted: 0, outdated: 1 });
+  });
+  it("never shows the builder's words as the client's", () => {
+    const hindi: Point = { ...POINTS[0], id: "p8", text: "Hindi version", quote: { ...q("Do you want Hindi?"), messageId: "m2" } };
+    const messages = [{ id: "m1", role: "client", text: "", round: 0 }, { id: "m2", role: "builder", text: "", round: 0 }] as Message[];
+    const sent = (p: Point) => makeInvite([p], [], "", "", ID, AT, messages).invite.points[0];
+    expect(sent({ ...hindi, agreement: { ...q("Yes please"), messageId: "m3" } })).toMatchObject({ quote: "Do you want Hindi?", asked: true, agreed: "Yes please" });
+    expect(sent(hindi)).toMatchObject({ asked: true });
+    expect(sent(POINTS[0]).asked).toBeUndefined();
   });
   it("asks once about points with the same wording", () => {
     const pts: Point[] = [POINTS[0], { ...POINTS[0], id: "p9", topic: "pages" }];

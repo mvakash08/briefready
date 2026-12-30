@@ -1,19 +1,19 @@
 "use client";
 import { useState } from "react";
 import { makeInvite, pack, type Share } from "@/lib/share";
-import type { Point, Question } from "@/lib/types";
+import type { Message, Point, Question } from "@/lib/types";
 import { Icon } from "./icons";
 
-interface Props { points: Point[]; questions: Question[]; title: string; from: string; onFrom: (v: string) => void; onShare: (s: Share) => void; onCopy: (text: string, what: string) => void }
+interface Props { messages: Message[]; points: Point[]; questions: Question[]; title: string; from: string; onFrom: (v: string) => void; onShare: (s: Share) => void; onCopy: (text: string, what: string) => void }
 
 /** Lets the client answer on their own page instead of in a long chat message. */
-export default function ShareLink({ points, questions, title, from, onFrom, onShare, onCopy }: Props) {
+export default function ShareLink({ messages, points, questions, title, from, onFrom, onShare, onCopy }: Props) {
   // The link belongs to the brief it was made from, so it disappears when the brief changes.
   const key = JSON.stringify([points.map((p) => [p.id, p.text, p.status]), title, from]);
   const [made, setMade] = useState({ key: "", url: "" });
   const url = made.key === key ? made.url : "";
   function create() {
-    const { invite, share } = makeInvite(points, questions, title, from, crypto.randomUUID().replace(/-/g, "").slice(0, 16), new Date().toISOString());
+    const { invite, share } = makeInvite(points, questions, title, from, crypto.randomUUID().replace(/-/g, "").slice(0, 16), new Date().toISOString(), messages);
     onShare(share);
     setMade({ key, url: `${location.origin}/confirm#r=${pack(invite)}` });
   }

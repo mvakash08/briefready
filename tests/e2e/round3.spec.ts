@@ -26,6 +26,8 @@ test("client link: accept, correct and answer on another device", async ({ page,
   await phone.goto(link);
   await expect(phone.getByRole("heading", { level: 1 })).toHaveText("Check your project brief");
   await expect(phone.getByText("Akash wants to be sure")).toBeVisible();
+  await expect(phone.getByText("We wrote: \u201cDo you want a Hindi version as well?\u201d")).toBeVisible();
+  await expect(phone.getByText("You answered: \u201cYes please\u201d")).toBeVisible();
   await phone.getByRole("button", { name: "Prepare my reply" }).click();
   await expect(phone.locator(".error")).toHaveText("Answer at least one point or question first.");
   const budget = phone.getByRole("group", { name: /Budget/ });
