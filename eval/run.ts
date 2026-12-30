@@ -63,8 +63,13 @@ const name = process.env.ANTHROPIC_API_KEY ? process.env.ANTHROPIC_MODEL || "cla
 const answerFile = join(dir, "cache", `answers-${createHash("sha256").update(name + REVIEW_PROMPT).digest("hex").slice(0, 12)}.json`);
 const answers: Record<string, { read: z.infer<typeof reviewSchema>; ms: number }> = existsSync(answerFile) ? JSON.parse(readFileSync(answerFile, "utf8")) : {};
 const queue = rows.filter((r) => !answers[r.label.id]);
+// Free model tiers allow only a few calls a minute, so calls start several seconds apart.
+let next = 0;
 await Promise.all(Array.from({ length: 3 }, async () => {
   for (let r = queue.shift(); r; r = queue.shift()) {
+    const wait = Math.max(0, next - Date.now());
+    next = Date.now() + wait + 5500;
+    await new Promise((done) => setTimeout(done, wait));
     const t0 = performance.now();
     const read = await askModel(REVIEW_PROMPT, { messages: [{ id: "m1", role: "client", text: r.text }] }, reviewSchema);
     if (read) answers[r.label.id] = { read, ms: performance.now() - t0 };

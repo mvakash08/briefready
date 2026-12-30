@@ -1,6 +1,7 @@
 import type { RawPoint } from "./finalize";
 import type { Message, ProjectType, Topic } from "./types";
-import { agrees, hasAmount, hasExactTime, isHedged } from "./wording";
+import * as more from "./languages";
+import { agrees, declines, hasAmount, hasExactTime, isHedged, wrap } from "./wording";
 
 const TOPIC_PATTERNS: [Topic, RegExp][] = [
   ["constraint", /\b(?:no|not|without|don['\u2019]?t (?:need|want)|do not (?:need|want))\b.{0,50}\b(?:required|needed|need|want|include|template|e-?commerce|payments?|login|app|wordpress|plugins?)\b/i],
@@ -13,6 +14,8 @@ const TOPIC_PATTERNS: [Topic, RegExp][] = [
   ["acceptance", /\b(?:approv(?:e|al)|sign[- ]?off|accept(?:ed|ance)|tested|test (?:it|everything)|rounds? of (?:changes|revisions)|revisions?|done when|finished when)\b/i],
   ["design", /\b(?:colou?rs?|fonts?|theme|like (?:https?:|www\.)|similar to|look(?:s)? like|style)\b/i],
 ];
+const MORE_TOPICS = (["goal", "pages", "features", "content", "budget", "acceptance"] as const).map((t) => [t, wrap(more.TOPIC[t], "iu")] as const);
+const SOFT_DEADLINE = wrap(more.TOPIC.deadline, "iu"), REFUSAL = wrap(more.REFUSAL, "iu"), MORE_HINT = wrap(more.TIME_HINT, "iu");
 const TIME_HINT = /\b(?:deadline|by|before|within|until|launch|ready|deliver|finish|live|complete|need(?:ed)?|timeline|in)\b/i;
 
 export function guessType(text: string): ProjectType {
@@ -24,7 +27,7 @@ export function guessType(text: string): ProjectType {
 }
 
 export function sentences(text: string): string[] {
-  return text.split(/\n+|(?<=[.!?])(?<!\b(?:dr|mr|mrs|ms|prof|st|no|rs)\.)\s+(?=\S)/i).map((s) => s.trim().replace(/^[-*\u2022]\s*/, "")).filter((s) => s.length > 1);
+  return text.split(/\n+|(?<=[.!?\u0964])(?<!\b(?:dr|mr|mrs|ms|prof|st|no|rs)\.)\s+(?=\S)/i).map((s) => s.trim().replace(/^[-*\u2022]\s*/, "")).filter((s) => s.length > 1);
 }
 
 /** The reader used when no model is available. It finds less, but follows the same final rules. */
@@ -33,8 +36,10 @@ export function readByRules(messages: Message[]): { projectType: ProjectType; po
   messages.forEach((m, i) => {
     for (const s of sentences(m.text)) {
       const topics = TOPIC_PATTERNS.filter(([, r]) => r.test(s)).map(([t]) => t);
+      for (const [t, r] of MORE_TOPICS) if (r.test(s) && !topics.includes(t)) topics.push(t);
+      if (REFUSAL.test(s) && declines(s) && !topics.includes("constraint")) topics.push("constraint");
       if (hasAmount(s) && !topics.includes("budget")) topics.push("budget");
-      if ((hasExactTime(s) && TIME_HINT.test(s) && !/\b(?:support|warranty|free)\b/i.test(s)) || /\bdeadline\b/i.test(s) || /\b(?:ready|live|finished|done|launch(?:ed)?)\b.{0,20}\b(?:by|before)\b/i.test(s)) topics.push("deadline");
+      if ((hasExactTime(s) && (TIME_HINT.test(s) || MORE_HINT.test(s)) && !/\b(?:support|warranty|free)\b/i.test(s)) || /\bdeadline\b/i.test(s) || /\b(?:ready|live|finished|done|launch(?:ed)?)\b.{0,20}\b(?:by|before)\b/i.test(s) || (SOFT_DEADLINE.test(s) && !topics.includes("budget"))) topics.push("deadline");
       if (topics.includes("constraint")) topics.splice(0, topics.length, "constraint");
       const answer = m.role === "builder" ? messages.slice(i + 1).find((x) => x.role === "client") : undefined;
       for (const topic of topics) {

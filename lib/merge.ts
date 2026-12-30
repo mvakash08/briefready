@@ -1,5 +1,5 @@
 import { judge, missingPoints } from "./finalize";
-import { agrees, declines } from "./wording";
+import { agrees, declines, isBareAnswer } from "./wording";
 import type { OpenItem, RawAnswer } from "./rules";
 import type { Message, Point, ProjectType } from "./types";
 
@@ -23,7 +23,7 @@ export function applyAnswers(points: Point[], open: OpenItem[], pointIds: Record
     if (old.kind === "suggestion" && point.status === "confirmed") {
       if (declines(point.quote.text)) point = { ...point, topic: "constraint", text: `Not included: ${old.text}` };
       else if (agrees(point.quote.text)) point = { ...point, text: old.text };
-    } else if (/^\W*(?:yes|no|yeah|nope?|ok(?:ay)?|sure)\W*$/i.test(point.quote.text)) {
+    } else if (isBareAnswer(point.quote.text)) {
       point = { ...point, status: "unclear", kind: "check", text: old.text, reason: `The client answered \u201c${point.quote.text}\u201d, which does not settle this.` };
     }
     next = next.flatMap((p) => (p.id === old.id ? [point] : ids.includes(p.id) && point.status === "confirmed" ? [] : [p]));
