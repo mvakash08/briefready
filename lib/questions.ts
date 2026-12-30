@@ -2,7 +2,7 @@ import { needOf } from "./checklist";
 import type { Point, Question } from "./types";
 
 const list = (items: string[]) => items.length < 2 ? items.join("") : `${items.slice(0, -1).join(", ")} and ${items.at(-1)}`;
-const q = (t: string) => `\u201c${t}\u201d`;
+const q = (t: string) => `\u201c${t.replace(/[.,;:\s]+$/, "")}\u201d`;
 
 /** Questions come from templates and the client's own words, so they cannot introduce a new assumption. */
 export function buildQuestions(points: Point[]): Question[] {
